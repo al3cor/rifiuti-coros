@@ -1,23 +1,23 @@
 # Copertura (generato da scripts/copertura.py: non modificare)
 
-Copertura: 11/17 = 64.7% · Solidità: 1/17 = 5.9% (misurati)
+Copertura: 15/17 = 88.2% · Solidità: 9/17 = 52.9% (misurati)
 
 | id | stato | requisito | dove |
 |---|---|---|---|
 | R001 | verificato | Calendario settimanale delle utenze domestiche dei 9 comuni (giorni per rifiuto, secco e alluminio solo il 1°/3°/5° martedì/venerdì del mese). *Evidenza 21/12/2026: dati/calendario.json riletto contro il PDF calendario-WEB (pag. 1); test/test_calendario.py (regola 1a/3a/5a su tutto il 2026).* | src/rifiuti/calendario.py, test/test_calendario.py |
-| R002 | coperto | Recuperi delle festività per anno dal calendario ufficiale; fuori dagli anni coperti la risposta lo dice invece di indovinare. | src/rifiuti/calendario.py, test/test_calendario.py |
-| R003 | **mancante** | "Cosa ritirano oggi / domani / <giorno della settimana> / <data>", con l'orario di esposizione (22:00-06:00). |  |
-| R004 | coperto | "Quando passa <rifiuto>": prossima data di raccolta di ogni rifiuto (organico, plastica, carta, vetro, alluminio, secco). | src/rifiuti/calendario.py, test/test_calendario.py |
+| R002 | verificato | Recuperi delle festività per anno dal calendario ufficiale; fuori dagli anni coperti la risposta lo dice invece di indovinare. *Evidenza 21/12/2026: recuperi 2026 riletti dal PDF; test_calendario (settimana di Pasquetta 2027 incerta) e test_risposte (rimando al numero verde). Simulatore Alexa non ancora (M3.1).* | src/rifiuti/calendario.py, test/test_calendario.py, test/test_risposte.py |
+| R003 | verificato | "Cosa ritirano oggi / domani / <giorno della settimana> / <data>", con l'orario di esposizione (22:00-06:00). *Evidenza 21/12/2026: test_risposte (prima/dopo le 6) e test_skill (richieste simulate, data, festa, settimana). Simulatore Alexa non ancora (M3.1).* | skill/lambda/lambda_function.py, src/rifiuti/risposte.py, test/test_risposte.py, test/test_skill.py |
+| R004 | verificato | "Quando passa <rifiuto>": prossima data di raccolta di ogni rifiuto (organico, plastica, carta, vetro, alluminio, secco). *Evidenza 21/12/2026: test_risposte (articoli e sinonimi) e test_skill; recuperi considerati (test_calendario). Simulatore Alexa non ancora (M3.1).* | skill/lambda/lambda_function.py, src/rifiuti/calendario.py, src/rifiuti/risposte.py, test/test_calendario.py, test/test_risposte.py |
 | R012 | coperto | Calendario delle utenze non domestiche (bar, ristoranti, pizzerie), a richiesta. | src/rifiuti/calendario.py |
-| R005 | coperto | "Dove butto <oggetto>": ricerca tollerante (maiuscole, articoli, plurali, parole in più) tra le voci dell'ecodizionario ufficiale; se non trova, lo dice e dà il numero verde. | src/rifiuti/ecodizionario.py, src/rifiuti/testo.py, strumenti/estrai_ecodizionario.py, test/test_ecodizionario.py |
-| R017 | coperto | Per ogni rifiuto, il contenitore da usare (colore/tipo) e il giorno di raccolta, senza copiare i testi dell'Ecoguida. | src/rifiuti/ecodizionario.py, test/test_ecodizionario.py |
-| R006 | coperto | Ecocentro del comune scelto: indirizzo e orari. | src/rifiuti/comuni.py, test/test_comuni.py |
-| R007 | coperto | Contatti: numero verde e orari, prenotazione di ingombranti (martedì) e sfalci (sabato). | src/rifiuti/comuni.py |
-| R008 | coperto | Scelta del comune, chiesta alla prima volta e ricordata; si cambia a voce. | src/rifiuti/comuni.py, src/rifiuti/testo.py, test/test_comuni.py |
-| R013 | coperto | Ecoisole del comune (elenco e indirizzi), dove pubblicate. | src/rifiuti/comuni.py, test/test_comuni.py |
-| R009 | **mancante** | Avvio e aiuto dicono che è un servizio NON ufficiale, la fonte e il numero verde. |  |
-| R010 | coperto | Mai crash: richiesta non capita, dati mancanti o errore interno = risposta di cortesia con il numero verde. | src/rifiuti/testo.py, test/test_calendario.py, test/test_comuni.py, test/test_ecodizionario.py |
-| R011 | **mancante** | Dati in JSON aggiornabili senza ripassare dalla revisione di Amazon (indirizzo pubblico + copia nel pacchetto come riserva). |  |
+| R005 | verificato | "Dove butto <oggetto>": ricerca tollerante (maiuscole, articoli, plurali, parole in più) tra le voci dell'ecodizionario ufficiale; se non trova, lo dice e dà il numero verde. *Evidenza 21/12/2026: 386 voci estratte con conti per pagina uguali; test_ecodizionario (plurali, articoli, parole della domanda, ostili) e test_skill. Simulatore Alexa non ancora (M3.1).* | skill/lambda/lambda_function.py, src/rifiuti/ecodizionario.py, src/rifiuti/risposte.py, src/rifiuti/testo.py, strumenti/estrai_ecodizionario.py, test/test_ecodizionario.py, test/test_risposte.py |
+| R017 | verificato | Per ogni rifiuto, il contenitore da usare (colore/tipo) e il giorno di raccolta, senza copiare i testi dell'Ecoguida. *Evidenza 21/12/2026: dati/categorie.json (parole nostre); test_ecodizionario (ogni categoria ha la sua frase e una raccolta esistente) e test_risposte (prossimo ritiro).* | src/rifiuti/ecodizionario.py, src/rifiuti/risposte.py, test/test_ecodizionario.py, test/test_risposte.py |
+| R006 | coperto | Ecocentro del comune scelto: indirizzo e orari. | skill/lambda/lambda_function.py, src/rifiuti/comuni.py, src/rifiuti/risposte.py, test/test_comuni.py |
+| R007 | verificato | Contatti: numero verde e orari, prenotazione di ingombranti (martedì) e sfalci (sabato). *Evidenza 21/12/2026: test_skill (ContattiIntent con numero verde). Simulatore Alexa non ancora (M3.1).* | skill/lambda/lambda_function.py, src/rifiuti/comuni.py, src/rifiuti/risposte.py |
+| R008 | coperto | Scelta del comune, chiesta alla prima volta e ricordata; si cambia a voce. | skill/lambda/lambda_function.py, src/rifiuti/comuni.py, src/rifiuti/testo.py, test/test_comuni.py, test/test_skill.py |
+| R013 | coperto | Ecoisole del comune (elenco e indirizzi), dove pubblicate. | skill/lambda/lambda_function.py, src/rifiuti/comuni.py, src/rifiuti/risposte.py, test/test_comuni.py |
+| R009 | verificato | Avvio e aiuto dicono che è un servizio NON ufficiale, la fonte e il numero verde. *Evidenza 21/12/2026: test_risposte e test_skill (avvio e aiuto dicono non ufficiale, numero verde).* | skill/lambda/lambda_function.py, src/rifiuti/risposte.py, test/test_risposte.py, test/test_skill.py |
+| R010 | verificato | Mai crash: richiesta non capita, dati mancanti o errore interno = risposta di cortesia con il numero verde. *Evidenza 21/12/2026: gestore di errori unico con numero verde; test con dati rotti, intento sconosciuto e input ostili (test_skill, test_risposte, test_ecodizionario, test_comuni).* | skill/lambda/lambda_function.py, skill/lambda/requirements.txt, src/rifiuti/testo.py, test/test_calendario.py, test/test_comuni.py, test/test_ecodizionario.py, test/test_risposte.py, test/test_skill.py |
+| R011 | coperto | Dati in JSON aggiornabili senza ripassare dalla revisione di Amazon (indirizzo pubblico + copia nel pacchetto come riserva). | skill/lambda/lambda_function.py, skill/lambda/requirements.txt, strumenti/pacchetto.sh, test/test_skill.py |
 | R014 | **mancante** | Promemoria la sera prima con i promemoria di Alexa, solo col permesso esplicito di chi usa la skill. |  |
-| R015 | **mancante** | Pronta per la revisione di Amazon: manifesto, informativa privacy, descrizioni, frasi di esempio provate. |  |
+| R015 | coperto | Pronta per la revisione di Amazon: manifesto, informativa privacy, descrizioni, frasi di esempio provate. | strumenti/pacchetto.sh, test/test_modello.py |
 | R016 | **mancante** | Il promemoria di Home Assistant di casa (claudeha) usa gli stessi dati. |  |

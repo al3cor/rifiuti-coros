@@ -43,7 +43,7 @@ def test_ogni_categoria_ha_la_sua_scheda():
     categorie = json.loads((RADICE / "categorie.json").read_text(encoding="utf-8"))
     calendario = json.loads((RADICE / "calendario.json").read_text(encoding="utf-8"))
     for c in set(voci.values()):
-        assert c in categorie and categorie[c]["contenitore"], c
+        assert c in categorie and categorie[c]["dove"], c
         r = categorie[c]["raccolta"]
         assert r is None or r in calendario["rifiuti"], c
 

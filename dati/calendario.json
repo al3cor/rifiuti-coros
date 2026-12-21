@@ -10,32 +10,39 @@
  "rifiuti": {
   "organico": {
    "nome": "organico",
-   "articolo": "l'"
+   "detto": "l'organico",
+   "plurale": false
   },
   "plastica": {
    "nome": "plastica",
-   "articolo": "la"
+   "detto": "la plastica",
+   "plurale": false
   },
   "carta": {
    "nome": "carta e cartone",
-   "articolo": "la"
+   "detto": "la carta e il cartone",
+   "plurale": true
   },
   "vetro": {
    "nome": "vetro",
-   "articolo": "il"
+   "detto": "il vetro",
+   "plurale": false
   },
   "alluminio": {
    "nome": "alluminio e lattine",
-   "articolo": "l'"
+   "detto": "l'alluminio e le lattine",
+   "plurale": true
   },
   "secco": {
    "nome": "secco non riciclabile",
-   "articolo": "il"
+   "detto": "il secco non riciclabile",
+   "plurale": false
   },
   "panni": {
    "nome": "panni igienici",
-   "articolo": "i",
-   "solo_iscritti": true
+   "solo_iscritti": true,
+   "detto": "i panni igienici",
+   "plurale": true
   }
  },
  "settimanale": {

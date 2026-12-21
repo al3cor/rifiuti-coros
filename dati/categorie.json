@@ -1,73 +1,59 @@
 {
- "_nota": "Scritto a mano (parole nostre). 'raccolta' = chiave di calendario.json per il giorno di ritiro; null = niente porta a porta. R017",
+ "_nota": "Scritto a mano (parole nostre). 'dove' = frase letta dopo il nome dell'oggetto; 'raccolta' = chiave di calendario.json per il giorno di ritiro, null = niente porta a porta. R017",
  "organico": {
-  "nome": "organico",
   "raccolta": "organico",
-  "contenitore": "nel sacchetto compostabile, dentro il mastello marrone"
+  "dove": "va nell'organico, nel sacchetto compostabile dentro il mastello marrone"
  },
  "secco": {
-  "nome": "secco non riciclabile",
   "raccolta": "secco",
-  "contenitore": "nel sacco grigio con il codice dell'utenza"
+  "dove": "va nel secco non riciclabile, nel sacco grigio con il codice dell'utenza"
  },
  "plastica": {
-  "nome": "plastica",
   "raccolta": "plastica",
-  "contenitore": "nel sacco giallo"
+  "dove": "va nella plastica, nel sacco giallo"
  },
  "carta": {
-  "nome": "carta e cartone",
   "raccolta": "carta",
-  "contenitore": "nella busta di carta, oppure legati o in una scatola di cartone"
+  "dove": "va nella carta, nella busta di carta oppure legata o in una scatola di cartone"
  },
  "vetro": {
-  "nome": "vetro",
   "raccolta": "vetro",
-  "contenitore": "nel contenitore del vetro"
+  "dove": "va nel vetro, nel contenitore del vetro"
  },
  "metallo": {
-  "nome": "metalli e alluminio",
   "raccolta": "alluminio",
-  "contenitore": "in un contenitore a parte, che si espone con l'alluminio"
+  "dove": "va con l'alluminio e i metalli, in un contenitore a parte"
  },
  "panni": {
-  "nome": "panni igienici",
   "raccolta": "panni",
-  "contenitore": "nella busta semitrasparente, per chi è iscritto al servizio; altrimenti nel secco"
+  "dove": "va nei panni igienici, nella busta semitrasparente, se sei iscritto al servizio; altrimenti nel secco"
  },
  "ingombranti": {
-  "nome": "ingombranti",
   "raccolta": null,
-  "contenitore": "ritiro gratuito a domicilio il martedì, prenotando al numero verde, oppure all'ecocentro"
+  "dove": "è un ingombrante: si ritira gratis a domicilio il martedì prenotando al numero verde, oppure si porta all'ecocentro"
  },
  "ecocentro": {
-  "nome": "ecocentro",
   "raccolta": null,
-  "contenitore": "va portato all'ecocentro"
+  "dove": "va portato all'ecocentro"
  },
  "farmaci": {
-  "nome": "farmaci",
   "raccolta": null,
-  "contenitore": "negli appositi raccoglitori, di solito vicino alle farmacie"
+  "dove": "va nei raccoglitori per i farmaci, di solito vicino alle farmacie"
  },
  "pile": {
-  "nome": "pile",
   "raccolta": null,
-  "contenitore": "negli appositi raccoglitori per le pile, o all'ecocentro"
+  "dove": "va nei raccoglitori per le pile, oppure all'ecocentro"
  },
  "olio": {
-  "nome": "olio vegetale",
   "raccolta": null,
-  "contenitore": "in una bottiglia chiusa, nei raccoglitori dell'olio o all'ecocentro"
+  "dove": "va raccolto in una bottiglia chiusa e portato nei raccoglitori dell'olio o all'ecocentro"
  },
  "abiti": {
-  "nome": "abiti usati",
   "raccolta": null,
-  "contenitore": "nei contenitori per gli abiti usati, o all'ecocentro"
+  "dove": "va nei contenitori per gli abiti usati, oppure all'ecocentro"
  },
  "tossici": {
-  "nome": "rifiuti tossici e infiammabili",
   "raccolta": null,
-  "contenitore": "va portato all'ecocentro"
+  "dove": "è un rifiuto pericoloso: va portato all'ecocentro"
  }
 }

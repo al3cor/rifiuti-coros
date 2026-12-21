@@ -1,0 +1,4 @@
+# Dipendenze della lambda (Alexa-hosted le installa da qui). R010 R011
+ask-sdk-core==1.19.0
+ask-sdk-dynamodb-persistence-adapter==1.19.0
+tzdata

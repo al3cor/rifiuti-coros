@@ -1,0 +1,342 @@
+{
+ "interactionModel": {
+  "languageModel": {
+   "invocationName": "rifiuti coros",
+   "intents": [
+    {
+     "name": "AMAZON.CancelIntent",
+     "samples": []
+    },
+    {
+     "name": "AMAZON.HelpIntent",
+     "samples": [
+      "cosa posso chiederti",
+      "come funziona"
+     ]
+    },
+    {
+     "name": "AMAZON.StopIntent",
+     "samples": []
+    },
+    {
+     "name": "AMAZON.NavigateHomeIntent",
+     "samples": []
+    },
+    {
+     "name": "AMAZON.FallbackIntent",
+     "samples": []
+    },
+    {
+     "name": "CosaRitiranoIntent",
+     "slots": [
+      {
+       "name": "giorno",
+       "type": "AMAZON.DATE"
+      }
+     ],
+     "samples": [
+      "cosa ritirano",
+      "cosa ritirano {giorno}",
+      "cosa passa {giorno}",
+      "cosa passano {giorno}",
+      "che rifiuti ritirano {giorno}",
+      "cosa devo mettere fuori",
+      "cosa devo mettere fuori stasera",
+      "cosa metto fuori stasera",
+      "cosa devo esporre {giorno}",
+      "cosa si ritira {giorno}",
+      "quale raccolta c'è {giorno}",
+      "che raccolta c'è {giorno}",
+      "cosa raccolgono {giorno}",
+      "che giro c'è {giorno}",
+      "cosa butto stasera"
+     ]
+    },
+    {
+     "name": "QuandoPassaIntent",
+     "slots": [
+      {
+       "name": "rifiuto",
+       "type": "TipoRifiuto"
+      }
+     ],
+     "samples": [
+      "quando passa {rifiuto}",
+      "quando passano {rifiuto}",
+      "quando ritirano {rifiuto}",
+      "quando passa la {rifiuto}",
+      "quando passa il {rifiuto}",
+      "quando ritirano la {rifiuto}",
+      "quando ritirano il {rifiuto}",
+      "quando c'è {rifiuto}",
+      "quando c'è la raccolta di {rifiuto}",
+      "quando c'è la raccolta della {rifiuto}",
+      "quando c'è la raccolta del {rifiuto}",
+      "che giorno passa {rifiuto}",
+      "che giorno ritirano {rifiuto}",
+      "quando devo mettere fuori {rifiuto}",
+      "quando metto fuori {rifiuto}"
+     ]
+    },
+    {
+     "name": "DoveLoButtoIntent",
+     "slots": [
+      {
+       "name": "oggetto",
+       "type": "AMAZON.SearchQuery"
+      }
+     ],
+     "samples": [
+      "dove butto {oggetto}",
+      "dove si butta {oggetto}",
+      "dove vanno {oggetto}",
+      "dove va {oggetto}",
+      "dove metto {oggetto}",
+      "dove devo buttare {oggetto}",
+      "in quale bidone va {oggetto}",
+      "come si differenzia {oggetto}",
+      "come butto {oggetto}",
+      "dove si buttano {oggetto}",
+      "in che bidone butto {oggetto}",
+      "come smaltisco {oggetto}"
+     ]
+    },
+    {
+     "name": "EcocentroIntent",
+     "slots": [
+      {
+       "name": "comune",
+       "type": "ComuneCoros"
+      }
+     ],
+     "samples": [
+      "orari dell'ecocentro",
+      "quando è aperto l'ecocentro",
+      "l'ecocentro è aperto",
+      "dov'è l'ecocentro",
+      "orari dell'ecocentro di {comune}",
+      "quando è aperto l'ecocentro di {comune}",
+      "ecocentro di {comune}",
+      "dov'è l'ecocentro di {comune}",
+      "orari isola ecologica",
+      "orari del centro di raccolta"
+     ]
+    },
+    {
+     "name": "EcoisoleIntent",
+     "slots": [
+      {
+       "name": "comune",
+       "type": "ComuneCoros"
+      },
+      {
+       "name": "rifiuto",
+       "type": "TipoRifiuto"
+      }
+     ],
+     "samples": [
+      "dove sono le ecoisole",
+      "ecoisole di {comune}",
+      "dove sono le ecoisole di {comune}",
+      "ecoisola per {rifiuto}",
+      "dove trovo un'ecoisola per {rifiuto}",
+      "quale ecoisola prende {rifiuto}",
+      "ecoisole per {rifiuto} a {comune}"
+     ]
+    },
+    {
+     "name": "ImpostaComuneIntent",
+     "slots": [
+      {
+       "name": "comune",
+       "type": "ComuneCoros"
+      }
+     ],
+     "samples": [
+      "abito a {comune}",
+      "vivo a {comune}",
+      "sono di {comune}",
+      "il mio comune è {comune}",
+      "imposta il comune {comune}",
+      "cambia comune in {comune}",
+      "cambia comune",
+      "imposta il comune"
+     ]
+    },
+    {
+     "name": "ContattiIntent",
+     "samples": [
+      "numero verde",
+      "qual è il numero verde",
+      "come prenoto gli ingombranti",
+      "prenotare gli ingombranti",
+      "come prenoto il ritiro degli sfalci",
+      "chi devo chiamare",
+      "contatti",
+      "come mi iscrivo ai pannolini"
+     ]
+    }
+   ],
+   "types": [
+    {
+     "name": "ComuneCoros",
+     "values": [
+      {
+       "name": {
+        "value": "Cargeghe"
+       }
+      },
+      {
+       "name": {
+        "value": "Ittiri"
+       }
+      },
+      {
+       "name": {
+        "value": "Muros"
+       }
+      },
+      {
+       "name": {
+        "value": "Olmedo"
+       }
+      },
+      {
+       "name": {
+        "value": "Ossi"
+       }
+      },
+      {
+       "name": {
+        "value": "Putifigari"
+       }
+      },
+      {
+       "name": {
+        "value": "Tissi"
+       }
+      },
+      {
+       "name": {
+        "value": "Uri"
+       }
+      },
+      {
+       "name": {
+        "value": "Usini"
+       }
+      }
+     ]
+    },
+    {
+     "name": "TipoRifiuto",
+     "values": [
+      {
+       "id": "organico",
+       "name": {
+        "value": "organico",
+        "synonyms": [
+         "umido",
+         "l'organico",
+         "l'umido",
+         "scarti di cibo"
+        ]
+       }
+      },
+      {
+       "id": "plastica",
+       "name": {
+        "value": "plastica",
+        "synonyms": [
+         "la plastica",
+         "plastiche"
+        ]
+       }
+      },
+      {
+       "id": "carta",
+       "name": {
+        "value": "carta",
+        "synonyms": [
+         "la carta",
+         "cartone",
+         "il cartone",
+         "carta e cartone"
+        ]
+       }
+      },
+      {
+       "id": "vetro",
+       "name": {
+        "value": "vetro",
+        "synonyms": [
+         "il vetro"
+        ]
+       }
+      },
+      {
+       "id": "alluminio",
+       "name": {
+        "value": "alluminio",
+        "synonyms": [
+         "lattine",
+         "le lattine",
+         "metalli",
+         "l'alluminio",
+         "metallo"
+        ]
+       }
+      },
+      {
+       "id": "secco",
+       "name": {
+        "value": "secco",
+        "synonyms": [
+         "indifferenziata",
+         "l'indifferenziata",
+         "il secco",
+         "secco non riciclabile",
+         "indifferenziato"
+        ]
+       }
+      },
+      {
+       "id": "panni",
+       "name": {
+        "value": "panni",
+        "synonyms": [
+         "pannolini",
+         "i pannolini",
+         "panni igienici",
+         "i panni",
+         "pannoloni"
+        ]
+       }
+      },
+      {
+       "id": "olio",
+       "name": {
+        "value": "olio",
+        "synonyms": [
+         "l'olio",
+         "olio esausto"
+        ]
+       }
+      },
+      {
+       "id": "abiti",
+       "name": {
+        "value": "abiti",
+        "synonyms": [
+         "vestiti",
+         "abiti usati",
+         "indumenti"
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  }
+ }
+}
