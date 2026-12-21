@@ -9,5 +9,5 @@ status: open
 rank: 20
 ---
 - **Manca:** account su developer.amazon.com con lo stesso account degli Echo; nome sviluppatore mostrato al pubblico (non il nome della persona, se preferisce).
-- **21/12/2026:** account sviluppatore creato dall'operatore, nome sviluppatore pubblico scelto (non richiama l'Unione). Restano: skill Alexa-hosted, caricamento del pacchetto, prova nel simulatore e su un Echo.
+- **21/12/2026:** l'operatore aveva già un account sviluppatore (nome pubblico già impostato , non richiama l'Unione). Restano: skill Alexa-hosted, caricamento del pacchetto, prova nel simulatore e su un Echo.
 - **Fatto quando:** skill creata in sviluppo e provata su un Echo di casa.
