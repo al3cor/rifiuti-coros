@@ -28,6 +28,7 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 
 ## L2 – Account sviluppatore Amazon
 - **Manca:** account su developer.amazon.com con lo stesso account degli Echo; nome sviluppatore mostrato al pubblico (non il nome della persona, se preferisce).
+- **21/12/2026:** account sviluppatore creato dall'operatore, nome sviluppatore pubblico scelto (non richiama l'Unione). Restano: skill Alexa-hosted, caricamento del pacchetto, prova nel simulatore e su un Echo.
 - **Fatto quando:** skill creata in sviluppo e provata su un Echo di casa.
 
 ## L3 – Repository GitHub – CHIUSA
