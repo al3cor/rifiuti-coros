@@ -105,3 +105,17 @@ def test_dati_remoti_non_validi_usano_la_copia_locale(monkeypatch):
     monkeypatch.setitem(lf._cache, "dati", None)
     d = lf.carica_dati(adesso=1.0)
     assert d.calendario.rifiuti
+
+
+def test_raccoglitori_senza_comune_lo_chiede(memoria):
+    r = chiama(richiesta(intento="DoveLoButtoIntent", slots={"oggetto": "i farmaci"}))
+    assert "dimmi il tuo comune" in parlato(r) and r["response"]["shouldEndSession"] is False
+
+
+def test_raccoglitori_del_comune_ricordato_o_detto(memoria):
+    # Invariante (R008 R013): vale il comune ricordato; uno detto nella domanda vale solo per quella.
+    chiama(richiesta(intento="ImpostaComuneIntent", slots={"comune": "Ossi"}))
+    assert "A Uri" in parlato(chiama(richiesta(intento="DoveLoButtoIntent", slots={"oggetto": "le pile a Uri"})))
+    r = chiama(richiesta(intento="DoveLoButtoIntent", slots={"oggetto": "i farmaci"}))
+    assert "A Ossi" in parlato(r) and r["response"]["shouldEndSession"] is True
+    assert "via Dessì" in r["response"]["card"]["content"] and "via Dessì" not in parlato(r)

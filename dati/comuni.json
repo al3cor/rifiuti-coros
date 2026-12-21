@@ -1,5 +1,5 @@
 {
- "_nota": "Dati NON UFFICIALI dei comuni del Coros: fonti in FONTI.md. Orari ecocentri dal calendario 12/2020 (lacuna 5). R006 R007 R013",
+ "_nota": "Dati NON UFFICIALI dei comuni del Coros: fonti in FONTI.md. Orari ecocentri dal calendario 12/2020 (lacuna 5). Raccoglitori stradali dall'Ecoguida 12/2020. R006 R007 R013",
  "versione": "2026.12.21",
  "contatti": {
   "numero_verde": "800 134 089",
@@ -29,6 +29,24 @@
        "7": "chiuso"
       }
      }
+    ]
+   },
+   "raccoglitori": {
+    "aggiornati": "2020-12",
+    "pagina": 30,
+    "farmaci": [
+     "via Roma 10",
+     "via Nazario Sauro 23"
+    ],
+    "pile": [
+     "via Brigata Sassari, tabacchino",
+     "biblioteca comunale",
+     "scuole medie",
+     "edifici pubblici scolastici",
+     "rivendite di tabacchi"
+    ],
+    "olio": [
+     "via Nazario Sauro"
     ]
    }
   },
@@ -65,6 +83,41 @@
       }
      }
     ]
+   },
+   "raccoglitori": {
+    "aggiornati": "2020-12",
+    "pagina": 31,
+    "farmaci": [
+     "via Cagliari, zona Eurospin",
+     "via Boccaccio, zona Conad",
+     "prolungamento via Giotto",
+     "piazzale parcheggio del cimitero",
+     "via Verdi, zona supermercato Sigma",
+     "piazza Marconi",
+     "via Colombo",
+     "via Pertini",
+     "via Silvio Pellico",
+     "via Delogu",
+     "via Monserrato",
+     "via Aldo Moro, supermercato Sigma",
+     "via B. Croce, incrocio via Regina Margherita",
+     "via Sassari, angolo via Ospedale",
+     "piazza Deffenu",
+     "via Dore, angolo via Turati",
+     "medici di base",
+     "farmacie del paese"
+    ],
+    "pile": [
+     "via Cagliari, Eurospin",
+     "via Boccaccio, Conad",
+     "via Verdi, supermercato Sigma",
+     "via Aldo Moro, supermercato Sigma",
+     "edifici pubblici scolastici",
+     "rivendite di tabacchi"
+    ],
+    "olio": [
+     "ecocentro"
+    ]
    }
   },
   "muros": {
@@ -85,6 +138,23 @@
       }
      }
     ]
+   },
+   "raccoglitori": {
+    "aggiornati": "2020-12",
+    "pagina": 32,
+    "farmaci": [
+     "via Brigata Sassari 56",
+     "piazza San Gavino"
+    ],
+    "pile": [
+     "ecocentro",
+     "edifici pubblici",
+     "edifici scolastici",
+     "rivendite di tabacchi"
+    ],
+    "olio": [
+     "Su Corrale"
+    ]
    }
   },
   "olmedo": {
@@ -104,6 +174,22 @@
        "7": "chiuso"
       }
      }
+    ]
+   },
+   "raccoglitori": {
+    "aggiornati": "2020-12",
+    "pagina": 33,
+    "farmaci": [
+     "via Sassari",
+     "via Marconi"
+    ],
+    "pile": [
+     "ecocentro",
+     "edifici pubblici scolastici",
+     "rivendite di tabacchi"
+    ],
+    "olio": [
+     "ecocentro"
     ]
    }
   },
@@ -450,15 +536,75 @@
       ]
      }
     ]
+   },
+   "raccoglitori": {
+    "aggiornati": "2020-12",
+    "pagina": 34,
+    "farmaci": [
+     "via Spinoza",
+     "via Santa Croce",
+     "via Serra",
+     "via Grazia Deledda",
+     "via Tilocca",
+     "via Europa",
+     "via Sardegna",
+     "via Dessì",
+     "ecocentro"
+    ],
+    "pile": [
+     "via Litterai",
+     "via Europa",
+     "via Grazia Deledda",
+     "via Spinoza",
+     "via Tilocca",
+     "via Dessì",
+     "ecocentro"
+    ],
+    "olio": [
+     "via Tilocca, supermercato MD",
+     "via Dessì",
+     "ecocentro"
+    ]
    }
   },
   "putifigari": {
    "nome": "Putifigari",
-   "ecocentro": null
+   "ecocentro": null,
+   "raccoglitori": {
+    "aggiornati": "2020-12",
+    "pagina": 35,
+    "farmaci": [
+     "via Gramsci",
+     "via La Marmora"
+    ],
+    "pile": [
+     "edifici pubblici scolastici",
+     "rivendite di tabacchi"
+    ],
+    "olio": [
+     "via Kennedy, incrocio via Mulino"
+    ]
+   }
   },
   "tissi": {
    "nome": "Tissi",
-   "ecocentro": null
+   "ecocentro": null,
+   "raccoglitori": {
+    "aggiornati": "2020-12",
+    "pagina": 36,
+    "farmaci": [
+     "via Brigata Sassari",
+     "via Einaudi, parte finale",
+     "via Spina Santa"
+    ],
+    "pile": [
+     "edifici pubblici scolastici",
+     "rivendite di tabacchi"
+    ],
+    "olio": [
+     "via Diaz"
+    ]
+   }
   },
   "uri": {
    "nome": "Uri",
@@ -493,6 +639,38 @@
       }
      }
     ]
+   },
+   "raccoglitori": {
+    "aggiornati": "2020-12",
+    "pagina": 37,
+    "farmaci": [
+     "piazza della Libertà, vicino alla farmacia",
+     "via P. Umberto, di fronte al centro volontariato",
+     "via Marconi, slargo zona 167",
+     "via Tempio, zona centro sociale",
+     "via Sassari, marciapiedi Kuwait",
+     "piazza Nostra Signora di Paulis"
+    ],
+    "pile": [
+     "via Sassari, biblioteca comunale",
+     "via Sassari, cartoleria",
+     "via Sassari, comune",
+     "via Sassari, scuola materna",
+     "piazza della Libertà, farmacia",
+     "via Tempio, centro sociale",
+     "via Sassari, market",
+     "via Alghero, market",
+     "via Sassari, tabacchi",
+     "piazza Alisa, tabacchi",
+     "via Galilei, market",
+     "edifici pubblici",
+     "edifici scolastici",
+     "rivendite di tabacchi"
+    ],
+    "olio": [
+     "via Alghero, scuole medie",
+     "piazza Primo Maggio"
+    ]
    }
   },
   "usini": {
@@ -512,6 +690,44 @@
        "7": "chiuso"
       }
      }
+    ]
+   },
+   "raccoglitori": {
+    "aggiornati": "2020-12",
+    "pagina": 38,
+    "farmaci": [
+     "via Mazzini",
+     "via G. Diaz",
+     "piazza Matteotti",
+     "via Baracca",
+     "via Paganini",
+     "via Primo Maggio",
+     "via Leonardo da Vinci",
+     "via Brigata Sassari",
+     "via Marconi, vicino al bar tabacchi",
+     "via Marconi, guardia medica",
+     "via Kennedy",
+     "via Satta",
+     "piazza Martiri",
+     "via Berlinguer"
+    ],
+    "pile": [
+     "biblioteca comunale",
+     "scuola media",
+     "scuola elementare",
+     "edifici comunali",
+     "poste",
+     "centro sociale",
+     "centro anziani",
+     "bar tabacchi",
+     "ecocentro",
+     "edifici pubblici",
+     "edifici scolastici",
+     "rivendite di tabacchi"
+    ],
+    "olio": [
+     "scuola elementare",
+     "autoparco"
     ]
    }
   }

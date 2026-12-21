@@ -20,8 +20,8 @@ from pathlib import Path
 import pypdf
 
 RADICE = Path(__file__).resolve().parent.parent
-# Pagine (da 1) dell'elenco dalla A alla Z nell'edizione 12/2020. Le 25-30 sono testi descrittivi
-# (non si copiano), le 31-38 i contenitori stradali per comune (lacuna 7).
+# Pagine (da 1) dell'elenco dalla A alla Z nell'edizione 12/2020. Le 25-29 sono testi descrittivi
+# (non si copiano), le 30-38 i contenitori stradali per comune (dati/comuni.json).
 PAGINE_VOCI = range(4, 25)
 # Categorie stampate nel PDF -> chiave usata nei dati.
 CATEGORIE = {

@@ -14,8 +14,10 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 | ~~L3~~ | Repository GitHub privato e chiave dedicata per il push dal server | R011 | U | no | 5 min |
 | L4 | Il calendario settimanale pubblicato è del 12/2020: confermare che valga ancora (ecoisole dal 10/2026) | R001 | U | no | 5 min |
 | L5 | Orari degli ecocentri presi dal PDF del 2020: possono essere cambiati | R006 | C+U | no | 30 min |
+| L9 | "Dove butto le medicine scadute" risponde organico (trova "Alimenti scaduti") | R005 | C | no | 1 h |
 | L6 | Ecoisole pubblicate solo per Ossi | R013 | C | no | 1 h |
-| L7 | Dove sono i raccoglitori di farmaci, pile e olio vegetale in ogni comune | R013 | C | no | 2 h |
+| ~~L7~~ | Dove sono i raccoglitori di farmaci, pile e olio vegetale in ogni comune | R013 | C | no | 2 h |
+| L8 | Dove sono i contenitori di abiti usati e di prodotti tossici o infiammabili (T e/o F) in ogni comune | R013 | C | no | 1 h |
 <!-- lacune:fine -->
 
 <!-- dettagli:inizio -->
@@ -38,14 +40,26 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 
 ## L5 – Orari degli ecocentri
 - **Manca:** confronto con le pagine dei comuni o col numero verde; il PDF non indica un ecocentro per Putifigari e Tissi (in `dati/comuni.json` sono `null`: la skill rimanda al numero verde).
+- **Ossi, fonti discordi (21/12/2026):** il calendario 12/2020 (usato nei dati) dice lun-mer 8:00-10:30 e 14:30-16:30, ven-sab 8:00-10:30 e 14:00-16:30; l'Ecoguida 12/2020 (pag. 34) dice lun, mer, ven, sab 9:30-13:30 e mar 9:30-13:30 e 14:00-18:00. Giovedì e domenica chiuso in entrambi. Da confermare; gli altri 6 ecocentri coincidono.
+- **Putifigari:** l'Ecoguida nomina un ecocentro tra i punti per le pile, ma non ne dà indirizzo né orari.
 - **Fatto quando:** ogni ecocentro ha una data di verifica in `dati/comuni.json`.
+
+## L9 – Ricerca ingannata dagli aggettivi
+- **Manca:** "le medicine scadute" trova solo "Alimenti (deteriorati, scaduti, resti)" e risponde organico; "olio motore" mette per prima la voce dell'olio da cucina. "Medicine" da solo funziona.
+- **Perché conta:** è una risposta sbagliata data con sicurezza, su un rifiuto da non mettere nell'organico.
+- **Fatto quando:** aggettivi come scaduto, usato, vecchio, rotto non bastano da soli a scegliere una voce, con un test per "medicine scadute".
 
 ## L6 – Ecoisole degli altri comuni
 - **Manca:** cercare i PDF delle ecoisole degli altri 8 comuni sul portale.
 - **Fatto quando:** ogni comune ha le sue ecoisole o la nota "non pubblicate".
 
-## L7 – Contenitori stradali di farmaci, pile e olio
-- **Manca:** gli elenchi delle pagine 31-38 dell'Ecoguida 12/2020 (vie dei raccoglitori per comune) in `dati/comuni.json`, con la data della fonte.
+## L7 – Contenitori stradali di farmaci, pile e olio – CHIUSA
+- **Manca:** gli elenchi delle pagine 30-38 dell'Ecoguida 12/2020 (vie dei raccoglitori per comune) in `dati/comuni.json`, con la data della fonte.
 - **Perché conta:** "dove butto i farmaci" oggi risponde solo con la categoria, non con il punto più vicino.
-- **Fatto quando:** per ogni comune che li pubblica, la skill elenca i raccoglitori del rifiuto chiesto.
+- **Fatto quando:** per ogni comune che li pubblica, la skill elenca i raccoglitori del rifiuto chiesto. *Chiusa 21/12/2026: 9 comuni su 9 in `dati/comuni.json`; a voce i primi 4, tutti nella scheda dell'app; test_comuni, test_risposte, test_skill. Simulatore Alexa non ancora (M3.1).*
+
+## L8 – Contenitori stradali di abiti usati e tossici
+- **Manca:** gli elenchi "Abiti usati" e i punti "T e/o F" delle pagine 30-38 dell'Ecoguida 12/2020; il meccanismo c'è già (`RACCOGLITORI` in `src/rifiuti/comuni.py`).
+- **Attenzione:** per i tossici alcuni comuni non dicono quali punti li accettano (elenco unico "Farmaci + T e/o F").
+- **Fatto quando:** la skill elenca anche questi punti, per ogni comune che li pubblica.
 <!-- dettagli:fine -->

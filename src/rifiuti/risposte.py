@@ -10,7 +10,7 @@ from dataclasses import dataclass
 from datetime import date, datetime, timedelta
 
 from .calendario import Calendario, Esito
-from .comuni import Comuni
+from .comuni import RACCOGLITORI, Comuni
 from .ecodizionario import Ecodizionario
 from .testo import normalizza, parole
 
@@ -37,6 +37,10 @@ SENZA_PORTA_A_PORTA = {
     "olio": "olio", "olio esausto": "olio", "vestiti": "abiti", "abiti": "abiti", "abiti usati": "abiti",
     "indumenti": "abiti", "ingombranti": "ingombranti", "pile": "pile", "farmaci": "farmaci", "medicinali": "farmaci",
 }
+# Come si chiamano a voce i rifiuti con raccoglitori stradali.
+NOMI_RACCOGLITORI = {"farmaci": "i farmaci", "pile": "le pile", "olio": "l'olio vegetale"}
+# Quanti punti di raccolta si leggono a voce: l'elenco completo va nella scheda dell'app.
+MAX_PUNTI_A_VOCE = 4
 
 
 @dataclass
@@ -185,7 +189,38 @@ def quando_passa(d: Dati, detto: object, adesso: datetime) -> str:
     return testo
 
 
-def dove_lo_butto(d: Dati, oggetto: object, adesso: datetime) -> str:
+def rifiuto_da_raccoglitore(d: Dati, oggetto: object) -> str | None:
+    """Rifiuto con raccoglitori stradali (farmaci, pile, olio) a cui appartiene l'oggetto, o None."""
+    return next((v.categoria for v in d.ecodizionario.cerca(oggetto) if v.categoria in RACCOGLITORI), None)
+
+
+def punti_raccolta(d: Dati, rifiuto: str, comune: str | None, completo: bool = False) -> str:
+    """Punti di raccolta nel comune; a voce solo i primi, con `completo` (scheda dell'app) tutti."""
+    nome = NOMI_RACCOGLITORI[rifiuto]
+    if comune is None:
+        return (f"Per sapere dove portare {nome} dimmi il tuo comune, per esempio: abito a Ossi. "
+                "Poi rifammi la domanda.")
+    punti = d.comuni.punti_raccolta(comune, rifiuto)
+    dove = d.comuni.nome(comune)
+    if not punti:
+        return f"Per {nome} non ho i punti di raccolta di {dove}. Chiedi al numero verde, {NUMERO_VERDE}."
+    letti = punti if completo or len(punti) <= MAX_PUNTI_A_VOCE + 1 else punti[:MAX_PUNTI_A_VOCE]
+    inizio = "il punto di raccolta è" if len(punti) == 1 else "i punti di raccolta sono"
+    testo = f"A {dove}, per {nome}, {inizio}: {'; '.join(letti)}"
+    if len(letti) < len(punti):
+        testo += f"; e altri {len(punti) - len(letti)}, che trovi nella scheda dell'app Alexa"
+    return testo + ". I raccoglitori vengono da una guida del 2020: qualcuno può essere cambiato."
+
+
+def dove_lo_butto(d: Dati, oggetto: object, adesso: datetime, comune: str | None = None,
+                  completo: bool = False) -> str:
+    """Categoria dell'oggetto e, per farmaci, pile e olio, dove sono i raccoglitori nel comune."""
+    testo = _categoria_oggetto(d, oggetto, adesso)
+    rifiuto = rifiuto_da_raccoglitore(d, oggetto)
+    return f"{testo} {punti_raccolta(d, rifiuto, comune, completo)}" if rifiuto else testo
+
+
+def _categoria_oggetto(d: Dati, oggetto: object, adesso: datetime) -> str:
     detto = normalizza(oggetto)
     voci = d.ecodizionario.cerca(oggetto)
     if not voci:

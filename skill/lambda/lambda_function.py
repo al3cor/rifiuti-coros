@@ -136,8 +136,9 @@ def _slot(hi: HandlerInput, nome: str) -> str | None:
 
 
 # --- risposta -------------------------------------------------------------------------------
-def rispondi(hi: HandlerInput, testo: str, continua: bool = False):
-    rb = hi.response_builder.speak(escape(testo, quote=False)).set_card(SimpleCard(TITOLO, testo))
+def rispondi(hi: HandlerInput, testo: str, continua: bool = False, scheda: str | None = None):
+    """Risposta a voce; `scheda` = testo per l'app Alexa, se più completo di quello letto."""
+    rb = hi.response_builder.speak(escape(testo, quote=False)).set_card(SimpleCard(TITOLO, scheda or testo))
     if continua:
         rb.ask(escape("Cosa vuoi sapere?", quote=False))
     else:
@@ -215,7 +216,14 @@ def quando_passa(hi):
 
 @sb.request_handler(can_handle_func=is_intent_name("DoveLoButtoIntent"))
 def dove_lo_butto(hi):
-    return rispondi(hi, R.dove_lo_butto(carica_dati(), _slot(hi, "oggetto"), adesso()))
+    d, ora = carica_dati(), adesso()
+    # Il comune detto qui ("le pile a Uri") vale solo per questa domanda: non cambia quello ricordato.
+    oggetto, comune = d.comuni.separa_comune(_slot(hi, "oggetto"))
+    serve_comune = R.rifiuto_da_raccoglitore(d, oggetto) is not None
+    if serve_comune and comune is None:
+        comune = leggi_comune(hi)
+    return rispondi(hi, R.dove_lo_butto(d, oggetto, ora, comune), continua=serve_comune and comune is None,
+                    scheda=R.dove_lo_butto(d, oggetto, ora, comune, completo=True))
 
 
 @sb.request_handler(can_handle_func=is_intent_name("EcocentroIntent"))

@@ -4,7 +4,7 @@ from pathlib import Path
 
 import pytest
 
-from rifiuti.comuni import Comuni, valida
+from rifiuti.comuni import RACCOGLITORI, Comuni, valida
 from rifiuti.testo import normalizza, parole
 
 DATI = Path(__file__).resolve().parent.parent / "dati" / "comuni.json"
@@ -55,3 +55,31 @@ def test_normalizza_ostile():
     assert normalizza(None) == "" and normalizza(3) == ""
     assert len(normalizza("à" * 10_000)) <= 200
     assert parole("Lo SPAZZOLINO da denti!") == ["spazzolino", "denti"]
+
+
+@pytest.mark.parametrize("frase,atteso", [
+    ("le pile a Ossi", ("le pile", "ossi")), ("i farmaci ad Ittiri", ("i farmaci", "ittiri")),
+    ("gli ossi", ("gli ossi", None)), ("a Ossi", ("a Ossi", None)), ("le pile a Sassari", ("le pile a Sassari", None)),
+    (None, (None, None))])
+def test_separa_comune(com, frase, atteso):
+    # Invariante (R013): "gli ossi" (l'oggetto) non diventa il comune di Ossi.
+    assert com.separa_comune(frase) == atteso
+
+
+def test_ogni_comune_ha_i_raccoglitori(com):
+    # Invariante (R013): la guida elenca farmaci, pile e olio per tutti i comuni, senza doppioni.
+    for chiave in com.elenco:
+        for rifiuto in RACCOGLITORI:
+            punti = com.punti_raccolta(chiave, rifiuto)
+            assert punti and len(punti) == len(set(punti)), (chiave, rifiuto)
+
+
+def test_raccoglitori_solo_tossici_esclusi_dai_farmaci(com):
+    # Invariante (R013): i punti marcati solo "T e/o F" (tossici/infiammabili) non sono per i farmaci.
+    assert com.punti_raccolta("olmedo", "farmaci") == ["via Sassari", "via Marconi"]
+    assert com.punti_raccolta("putifigari", "farmaci") == ["via Gramsci", "via La Marmora"]
+
+
+@pytest.mark.parametrize("ostile", [[], "x", {"pile": "via Roma"}, {"olio": [None]}])
+def test_valida_raccoglitori(ostile):
+    assert valida({"contatti": {"numero_verde": "1"}, "comuni": {"x": {"nome": "X", "raccoglitori": ostile}}})

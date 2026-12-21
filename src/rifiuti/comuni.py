@@ -1,4 +1,4 @@
-"""Comuni del Coros: ecocentri, contatti, ecoisole (dati/comuni.json).  # R006 R007 R008 R013"""
+"""Comuni del Coros: ecocentri, contatti, ecoisole, raccoglitori stradali (dati/comuni.json).  # R006 R007 R008 R013"""
 from __future__ import annotations
 
 import json
@@ -8,6 +8,8 @@ from pathlib import Path
 from .testo import normalizza
 
 GIORNI = ("lunedì", "martedì", "mercoledì", "giovedì", "venerdì", "sabato", "domenica")
+# Rifiuti con raccoglitori stradali elencati nei dati (stesse chiavi di categorie.json).
+RACCOGLITORI = ("farmaci", "pile", "olio")
 
 
 class Comuni:
@@ -35,6 +37,15 @@ class Comuni:
                 return chiave
         return None
 
+    def separa_comune(self, frase: object) -> tuple[object, str | None]:
+        """"le pile a Ossi" -> ("le pile", "ossi"). Serve la "a": "gli ossi" resta un oggetto."""
+        parti = normalizza(frase).split()
+        if len(parti) >= 3 and parti[-2] in ("a", "ad"):
+            for chiave, c in self.elenco.items():
+                if normalizza(c["nome"]) == parti[-1]:
+                    return " ".join(parti[:-2]), chiave
+        return frase, None
+
     def nome(self, chiave: str) -> str:
         return self.elenco[chiave]["nome"]
 
@@ -55,6 +66,11 @@ class Comuni:
         isole = (self.elenco[chiave].get("ecoisole") or {}).get("elenco", [])
         return [e for e in isole if rifiuto is None or rifiuto in e["rifiuti"]]
 
+    def punti_raccolta(self, chiave: str, rifiuto: str) -> list[str]:
+        """Dove portare farmaci, pile o olio: prima le ecoisole (elenco più recente), poi i raccoglitori."""
+        isole = [f"ecoisola in {e['indirizzo']}" for e in self.ecoisole(chiave, rifiuto)]
+        return isole + list((self.elenco[chiave].get("raccoglitori") or {}).get(rifiuto, []))
+
 
 def valida(dati: object) -> list[str]:
     """Errori di formato di comuni.json (vuoto se va bene). Non solleva mai eccezioni."""
@@ -70,6 +86,12 @@ def valida(dati: object) -> list[str]:
         if not isinstance(c, dict) or not isinstance(c.get("nome"), str):
             errori.append(f"{chiave}: manca il nome")
             continue
+        racc = c.get("raccoglitori")
+        if racc is not None:
+            for rifiuto in RACCOGLITORI:
+                punti = racc.get(rifiuto, []) if isinstance(racc, dict) else None
+                if not isinstance(punti, list) or not all(isinstance(p, str) and p for p in punti):
+                    errori.append(f"{chiave}: raccoglitori di {rifiuto} non validi")
         eco = c.get("ecocentro")
         if eco is None:
             continue

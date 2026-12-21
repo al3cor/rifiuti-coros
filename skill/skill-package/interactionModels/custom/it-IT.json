@@ -98,7 +98,10 @@
       "come butto {oggetto}",
       "dove si buttano {oggetto}",
       "in che bidone butto {oggetto}",
-      "come smaltisco {oggetto}"
+      "come smaltisco {oggetto}",
+      "dove sono i raccoglitori per {oggetto}",
+      "dove trovo un raccoglitore per {oggetto}",
+      "dove porto {oggetto}"
      ]
     },
     {

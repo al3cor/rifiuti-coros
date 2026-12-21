@@ -25,6 +25,7 @@ Nuove righe: un file per cambio in `docs/progresso.d/` (`AAAA-MM-GG-<slug>.md`, 
 
 <!-- progresso:inizio -->
 - 21/12/2026 – M0.1: impianto Craft (riferimento, 17 requisiti, 6 lacune, cancello).
+- 21/12/2026 – L7: raccoglitori di farmaci, pile e olio dei 9 comuni (Ecoguida 12/2020, pag. 30-38) in dati/comuni.json; "dove butto" li elenca per il comune ricordato o detto ("le pile a Uri"), a voce i primi 4 e tutti nella scheda dell'app; senza comune lo chiede. Aperte L8 (abiti e tossici) e L9 ("medicine scadute"); annotata in L5 la discordanza sugli orari dell'ecocentro di Ossi. Simulatore Alexa non ancora provato (M3.1).
 - 21/12/2026 – M1.1: dati/calendario.json (settimanale domestiche e non domestiche, recuperi 2026 riletti dal PDF) e motore src/rifiuti/calendario.py con 17 test; il test sulle feste ha trovato la copertura 2026 sbagliata (dal 01/01 invece che dal 05/01).
 - 21/12/2026 – M1.2: strumenti/estrai_ecodizionario.py (386 voci dalle pagine 4-24, conti per pagina uguali), dati/categorie.json (contenitore e giorno per categoria, parole nostre), sinonimi a voce e ricerca tollerante src/rifiuti/ecodizionario.py; 50 test in tutto. Nuova lacuna 7 (raccoglitori stradali di farmaci, pile e olio).
 - 21/12/2026 – M1.3: dati/comuni.json (ecocentri di 7 comuni con orari stagionali, contatti, 34 ecoisole di Ossi) e moduli src/rifiuti/comuni.py e testo.py con 16 test.

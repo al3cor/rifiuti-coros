@@ -55,3 +55,22 @@ def test_nessuna_risposta_solleva(d, ostile):
     for testo in (R.quando_passa(d, ostile, SERA), R.dove_lo_butto(d, ostile, SERA),
                   R.ecoisole(d, "ossi", ostile), R.ecocentro(d, None, SERA)):
         assert isinstance(testo, str) and testo
+
+
+def test_farmaci_elencati_a_voce_in_breve_e_completi_in_scheda(d):
+    # Invariante (R013): a voce pochi punti e il numero di quelli taciuti; nella scheda tutti.
+    punti = d.comuni.punti_raccolta("ittiri", "farmaci")
+    voce = R.dove_lo_butto(d, "i farmaci", SERA, "ittiri")
+    letti = [p for p in punti if p in voce]
+    assert len(letti) == R.MAX_PUNTI_A_VOCE and f"altri {len(punti) - len(letti)}" in voce and "2020" in voce
+    assert all(p in R.dove_lo_butto(d, "i farmaci", SERA, "ittiri", completo=True) for p in punti)
+
+
+def test_comune_senza_raccoglitori_rimanda_al_numero_verde(d, monkeypatch):
+    # Invariante (R010): dati remoti vecchi, senza raccoglitori, non rompono la risposta.
+    monkeypatch.delitem(d.comuni.elenco["uri"], "raccoglitori")
+    assert R.NUMERO_VERDE in R.dove_lo_butto(d, "le pile", SERA, "uri")
+
+
+def test_oggetto_senza_raccoglitori_non_chiede_il_comune(d):
+    assert "comune" not in R.dove_lo_butto(d, "lo spazzolino", SERA)
