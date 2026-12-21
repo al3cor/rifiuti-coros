@@ -1,0 +1,11 @@
+// Worker della skill (Cloudflare, piano gratuito: si ferma ai limiti, non addebita). Decisione 0001.
+// SKILL_ID e l'id del namespace KV si completano dopo aver creato skill e namespace (vedi AGENTS.md).
+{
+  "name": "rifiuti-coros",
+  "main": "src/entry.py",
+  "compatibility_date": "2026-12-01",
+  "compatibility_flags": ["python_workers"],
+  "workers_dev": true,
+  "vars": { "SKILL_ID": "amzn1.ask.skill.DA_COMPLETARE" },
+  "kv_namespaces": [{ "binding": "COMUNI", "id": "DA_COMPLETARE" }]
+}

@@ -119,3 +119,15 @@ def test_raccoglitori_del_comune_ricordato_o_detto(memoria):
     r = chiama(richiesta(intento="DoveLoButtoIntent", slots={"oggetto": "i farmaci"}))
     assert "A Ossi" in parlato(r) and r["response"]["shouldEndSession"] is True
     assert "via Dessì" in r["response"]["card"]["content"] and "via Dessì" not in parlato(r)
+
+
+def test_comune_salvato_con_l_adattatore_del_worker(monkeypatch):
+    # Invariante (R008): con l'adattatore del Worker il comune scelto risulta da scrivere in KV, e poi vale.
+    sys.path.insert(0, str(LAMBDA.parent / "worker"))
+    import persistenza as P
+    a = P.AttributiPrecaricati(None)
+    monkeypatch.setattr(lf.sb, "persistence_adapter", a)
+    chiama(richiesta(intento="ImpostaComuneIntent", slots={"comune": "Usini"}))
+    assert a.da_scrivere == {"comune": "usini"}
+    monkeypatch.setattr(lf.sb, "persistence_adapter", P.AttributiPrecaricati(a.da_scrivere))
+    assert "Usini" in parlato(chiama(richiesta(intento="EcocentroIntent", slots={})))

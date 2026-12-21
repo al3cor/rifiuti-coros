@@ -13,6 +13,7 @@
 | M2.1 | Skill: modello di interazione it-IT, gestori, scelta del comune, aiuto non ufficiale | fatto (prove locali) |
 | M2.2 | Pacchetto della lambda e prove locali dei gestori | fatto |
 | M2.3 | Mail all'Unione per il permesso (bozza; invio dell'utente) | fatto (bozza in docs/lavoro/mail-unione.md; invio all'operatore) |
-| M3.1 | Prove nel simulatore di Alexa (account sviluppatore dell'utente) | bloccato (account) |
+| M3.0 | Servizio su Cloudflare Workers al posto di Alexa-hosted (decisione 0001) | fatto in locale (pubblicazione: sì dell'utente) |
+| M3.1 | Prove nel simulatore di Alexa (account sviluppatore dell'utente) | da fare (Worker da pubblicare) |
 | M3.2 | Dati pubblici (R011) e promemoria HA dagli stessi dati (R016) | bloccato (permesso) |
 | M4.1 | Informativa privacy, descrizioni, invio alla revisione | bloccato (permesso) |

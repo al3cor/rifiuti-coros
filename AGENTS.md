@@ -33,7 +33,8 @@ quando passa un rifiuto, dove si butta un oggetto, ecocentri e contatti. Riferim
 1. `dati/` – JSON con i dati pubblici (calendario, recuperi per anno, ecodizionario, comuni). Unica fonte: li usano
    la skill e il promemoria di Home Assistant (progetto claudeha). Ogni dato ha la sua fonte in `FONTI.md`.
 2. `src/rifiuti/` – motore in Python puro (solo libreria standard): calendario, ricerca nell'ecodizionario, frasi.
-3. `skill/` – la skill: `skill/lambda/` (gestori ask-sdk che chiamano il motore), `skill/skill-package/` (modello
+3. `skill/` – la skill: `skill/lambda/` (gestori ask-sdk che chiamano il motore), `skill/worker/` (servizio su
+   Cloudflare Workers: verifica delle richieste di Alexa e comune su KV, decisione 0001), `skill/skill-package/` (modello
    di interazione it-IT, manifesto).
 - `strumenti/` – script di servizio (estrazione dell'ecodizionario dal PDF, pacchetto della lambda).
 - `test/` – test del motore e dei gestori (pytest).
@@ -43,6 +44,8 @@ quando passa un rifiuto, dove si butta un oggetto, ecocentri e contatti. Riferim
 - Cancello: `bash scripts/gate.sh` (verde prima di ogni commit)
 - Test: `.venv/bin/python -m pytest -q`
 - Pacchetto lambda: `bash strumenti/pacchetto.sh` (copia motore e dati in `skill/lambda/`)
+- Worker: `bash strumenti/worker.sh [--prova]` (prepara `build/worker/`; `--prova` lo avvia in locale). Pubblicarlo
+  (`pywrangler deploy`) chiede il sì dell'operatore; solo piano gratuito di Cloudflare (decisione 0001).
 
 ### Regole del progetto
 - NON DEVE sembrare ufficiale: niente loghi, nomi o frasi che facciano pensare all'Unione, ai comuni o al gestore;

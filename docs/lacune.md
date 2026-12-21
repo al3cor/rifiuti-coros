@@ -17,6 +17,7 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 | L9 | "Dove butto le medicine scadute" risponde organico (trova "Alimenti scaduti") | R005 | C | no | 1 h |
 | L6 | Ecoisole pubblicate solo per Ossi | R013 | C | no | 1 h |
 | ~~L7~~ | Dove sono i raccoglitori di farmaci, pile e olio vegetale in ogni comune | R013 | C | no | 2 h |
+| L10 | Nel Worker DATI_URL non funziona (urllib non ha rete in Pyodide): i dati cambiano solo ripubblicando | R011 | C | no | 1 h |
 | L8 | Dove sono i contenitori di abiti usati e di prodotti tossici o infiammabili (T e/o F) in ogni comune | R013 | C | no | 1 h |
 <!-- lacune:fine -->
 
@@ -28,7 +29,7 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 
 ## L2 – Account sviluppatore Amazon
 - **Manca:** account su developer.amazon.com con lo stesso account degli Echo; nome sviluppatore mostrato al pubblico (non il nome della persona, se preferisce).
-- **21/12/2026:** l'operatore aveva già un account sviluppatore (nome pubblico già impostato, non richiama l'Unione). Restano: skill Alexa-hosted, caricamento del pacchetto, prova nel simulatore e su un Echo.
+- **21/12/2026:** l'operatore aveva già un account sviluppatore (nome pubblico già impostato, non richiama l'Unione). Alexa-hosted non è più disponibile (decisione 0001: Cloudflare Workers). Restano: Worker pubblicato, endpoint nella console, prova nel simulatore e su un Echo.
 - **Fatto quando:** skill creata in sviluppo e provata su un Echo di casa.
 
 ## L3 – Repository GitHub – CHIUSA
@@ -58,6 +59,11 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 - **Manca:** gli elenchi delle pagine 30-38 dell'Ecoguida 12/2020 (vie dei raccoglitori per comune) in `dati/comuni.json`, con la data della fonte.
 - **Perché conta:** "dove butto i farmaci" oggi risponde solo con la categoria, non con il punto più vicino.
 - **Fatto quando:** per ogni comune che li pubblica, la skill elenca i raccoglitori del rifiuto chiesto. *Chiusa 21/12/2026: 9 comuni su 9 in `dati/comuni.json`; a voce i primi 4, tutti nella scheda dell'app; test_comuni, test_risposte, test_skill. Simulatore Alexa non ancora (M3.1).*
+
+## L10 – Dati aggiornabili nel Worker
+- **Manca:** lettura dei JSON da un indirizzo pubblico con il fetch di Cloudflare (asincrono, prima dei gestori), con la copia incorporata come riserva.
+- **Perché conta:** R011 chiede di aggiornare calendario e recuperi senza ripubblicare; oggi nel Worker si ripubblica (comunque senza nuova revisione di Amazon).
+- **Fatto quando:** un test del Worker legge dati remoti validi e ripiega sulla copia con dati rotti; serve prima il permesso dell'Unione (L1) per rendere pubblici i dati.
 
 ## L8 – Contenitori stradali di abiti usati e tossici
 - **Manca:** gli elenchi "Abiti usati" e i punti "T e/o F" delle pagine 30-38 dell'Ecoguida 12/2020; il meccanismo c'è già (`RACCOGLITORI` in `src/rifiuti/comuni.py`).

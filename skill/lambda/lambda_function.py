@@ -53,6 +53,13 @@ _cache: dict = {"quando": 0.0, "dati": None}
 
 # --- dati ---------------------------------------------------------------------------------
 def _leggi_locale(nome: str) -> dict:
+    """Copia dei dati nel pacchetto: file in dati/ (Lambda) o modulo generato dati_incorporati (Worker)."""
+    try:
+        from dati_incorporati import DATI  # creato da strumenti/worker.sh
+    except ImportError:
+        DATI = None
+    if DATI is not None:
+        return DATI[nome]
     with open(CARTELLA_DATI / nome, encoding="utf-8") as f:
         return json.load(f)
 

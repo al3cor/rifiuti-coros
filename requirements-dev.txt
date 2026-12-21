@@ -2,3 +2,5 @@
 pytest==8.3.4          # test del motore e dei gestori
 pypdf==5.1.0           # solo per strumenti/estrai_ecodizionario.py
 ask-sdk-core==1.19.0   # gestori della skill (anche in skill/lambda/requirements.txt)
+cryptography==47.0.0   # verifica delle richieste nel Worker (anche in skill/worker/pyproject.toml)
+certifi==2026.11.20    # autorità riconosciute per il certificato di Alexa
