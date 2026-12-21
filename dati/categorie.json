@@ -1,0 +1,73 @@
+{
+ "_nota": "Scritto a mano (parole nostre). 'raccolta' = chiave di calendario.json per il giorno di ritiro; null = niente porta a porta. R017",
+ "organico": {
+  "nome": "organico",
+  "raccolta": "organico",
+  "contenitore": "nel sacchetto compostabile, dentro il mastello marrone"
+ },
+ "secco": {
+  "nome": "secco non riciclabile",
+  "raccolta": "secco",
+  "contenitore": "nel sacco grigio con il codice dell'utenza"
+ },
+ "plastica": {
+  "nome": "plastica",
+  "raccolta": "plastica",
+  "contenitore": "nel sacco giallo"
+ },
+ "carta": {
+  "nome": "carta e cartone",
+  "raccolta": "carta",
+  "contenitore": "nella busta di carta, oppure legati o in una scatola di cartone"
+ },
+ "vetro": {
+  "nome": "vetro",
+  "raccolta": "vetro",
+  "contenitore": "nel contenitore del vetro"
+ },
+ "metallo": {
+  "nome": "metalli e alluminio",
+  "raccolta": "alluminio",
+  "contenitore": "in un contenitore a parte, che si espone con l'alluminio"
+ },
+ "panni": {
+  "nome": "panni igienici",
+  "raccolta": "panni",
+  "contenitore": "nella busta semitrasparente, per chi è iscritto al servizio; altrimenti nel secco"
+ },
+ "ingombranti": {
+  "nome": "ingombranti",
+  "raccolta": null,
+  "contenitore": "ritiro gratuito a domicilio il martedì, prenotando al numero verde, oppure all'ecocentro"
+ },
+ "ecocentro": {
+  "nome": "ecocentro",
+  "raccolta": null,
+  "contenitore": "va portato all'ecocentro"
+ },
+ "farmaci": {
+  "nome": "farmaci",
+  "raccolta": null,
+  "contenitore": "negli appositi raccoglitori, di solito vicino alle farmacie"
+ },
+ "pile": {
+  "nome": "pile",
+  "raccolta": null,
+  "contenitore": "negli appositi raccoglitori per le pile, o all'ecocentro"
+ },
+ "olio": {
+  "nome": "olio vegetale",
+  "raccolta": null,
+  "contenitore": "in una bottiglia chiusa, nei raccoglitori dell'olio o all'ecocentro"
+ },
+ "abiti": {
+  "nome": "abiti usati",
+  "raccolta": null,
+  "contenitore": "nei contenitori per gli abiti usati, o all'ecocentro"
+ },
+ "tossici": {
+  "nome": "rifiuti tossici e infiammabili",
+  "raccolta": null,
+  "contenitore": "va portato all'ecocentro"
+ }
+}

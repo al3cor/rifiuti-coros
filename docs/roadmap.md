@@ -8,7 +8,7 @@
 |---|---|---|
 | M0.1 | Impianto Craft, riferimento, requisiti, lacune, cancello verde | fatto |
 | M1.1 | dati/calendario.json (settimanale + recuperi 2026) e motore del calendario con test su un anno | fatto |
-| M1.2 | Estrazione dell'ecodizionario (dati/ecodizionario.json) con controllo a mano e ricerca tollerante | todo |
+| M1.2 | Estrazione dell'ecodizionario (dati/ecodizionario.json) con controllo a mano e ricerca tollerante | fatto |
 | M1.3 | dati/comuni.json: ecocentri, contatti, ecoisole di Ossi | fatto |
 | M2.1 | Skill: modello di interazione it-IT, gestori, scelta del comune, aiuto non ufficiale | todo |
 | M2.2 | Pacchetto della lambda e prove locali dei gestori | todo |

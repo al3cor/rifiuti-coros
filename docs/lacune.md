@@ -15,6 +15,7 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 | L4 | Il calendario settimanale pubblicato è del 12/2020: confermare che valga ancora (ecoisole dal 10/2026) | R001 | U | no | 5 min |
 | L5 | Orari degli ecocentri presi dal PDF del 2020: possono essere cambiati | R006 | C+U | no | 30 min |
 | L6 | Ecoisole pubblicate solo per Ossi | R013 | C | no | 1 h |
+| L7 | Dove sono i raccoglitori di farmaci, pile e olio vegetale in ogni comune | R013 | C | no | 2 h |
 <!-- lacune:fine -->
 
 <!-- dettagli:inizio -->
@@ -42,4 +43,9 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 ## L6 – Ecoisole degli altri comuni
 - **Manca:** cercare i PDF delle ecoisole degli altri 8 comuni sul portale.
 - **Fatto quando:** ogni comune ha le sue ecoisole o la nota "non pubblicate".
+
+## L7 – Contenitori stradali di farmaci, pile e olio
+- **Manca:** gli elenchi delle pagine 31-38 dell'Ecoguida 12/2020 (vie dei raccoglitori per comune) in `dati/comuni.json`, con la data della fonte.
+- **Perché conta:** "dove butto i farmaci" oggi risponde solo con la categoria, non con il punto più vicino.
+- **Fatto quando:** per ogni comune che li pubblica, la skill elenca i raccoglitori del rifiuto chiesto.
 <!-- dettagli:fine -->

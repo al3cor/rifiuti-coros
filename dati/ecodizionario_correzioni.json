@@ -1,0 +1,12 @@
+{
+ "_nota": "Correzioni a mano all'estrazione dell'ecodizionario. 'sinonimi': parola detta a voce -> nome esatto di una voce esistente (ne prende la categoria: nessuna categoria inventata). 'aggiungi': nome -> categoria, solo con fonte scritta accanto. 'togli': nomi da eliminare. R005",
+ "aggiungi": {},
+ "togli": [],
+ "sinonimi": {
+  "Vestiti": "Vestiario (indumenti, stracci, stoffe, scarpe)",
+  "Indumenti": "Vestiario (indumenti, stracci, stoffe, scarpe)",
+  "Cotton fioc": "Bastoncini igienici per le orecchie",
+  "Capsule del caffè": "Cialda in plastica per caffe'",
+  "Cicche": "Mozziconi di sigarette e sigari"
+ }
+}

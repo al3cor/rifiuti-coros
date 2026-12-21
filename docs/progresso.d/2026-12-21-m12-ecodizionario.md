@@ -1,0 +1,1 @@
+- 21/12/2026 – M1.2: strumenti/estrai_ecodizionario.py (386 voci dalle pagine 4-24, conti per pagina uguali), dati/categorie.json (contenitore e giorno per categoria, parole nostre), sinonimi a voce e ricerca tollerante src/rifiuti/ecodizionario.py; 50 test in tutto. Nuova lacuna 7 (raccoglitori stradali di farmaci, pile e olio).
