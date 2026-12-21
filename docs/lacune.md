@@ -36,7 +36,7 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 - **Fatto quando:** conferma annotata in `FONTI.md`.
 
 ## L5 – Orari degli ecocentri
-- **Manca:** confronto con le pagine dei comuni o col numero verde.
+- **Manca:** confronto con le pagine dei comuni o col numero verde; il PDF non indica un ecocentro per Putifigari e Tissi (in `dati/comuni.json` sono `null`: la skill rimanda al numero verde).
 - **Fatto quando:** ogni ecocentro ha una data di verifica in `dati/comuni.json`.
 
 ## L6 – Ecoisole degli altri comuni
