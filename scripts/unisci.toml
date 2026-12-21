@@ -1,0 +1,17 @@
+# VERSIONE 1.0 - 10/12/2026
+# Configurazione di scripts/unisci.py (metodo Craft): dove stanno le voci e come diventano tabelle.
+
+[lacune]
+cartella = "docs/lacune.d"            # un file per lacuna: <numero>-<slug>.md
+documento = "docs/lacune.md"          # tabella tra <!-- lacune:inizio/fine -->, dettagli tra <!-- dettagli:inizio/fine -->
+prefisso = "L"                        # id mostrato: L + numero del file
+intestazione = "## {id} – {titolo}"   # titolo di ogni sezione di dettaglio
+chiuse = "barrate"                    # "barrate" (restano, numero barrato) o "escluse"
+dettagli = true                       # scrive anche le sezioni di dettaglio sotto la tabella
+# colonne: [titolo mostrato, campo del front-matter]; "id" è il numero col prefisso
+colonne = [["#", "id"], ["Lacuna", "lacuna"], ["Req", "req"], ["Tipo", "tipo"], ["Bloccante", "bloccante"], ["Stima", "stima"]]
+obbligatori = ["titolo", "lacuna", "req", "tipo", "bloccante", "stima"]
+
+[progresso]
+cartella = "docs/progresso.d"         # un frammento per cambio: AAAA-MM-GG-<slug>.md con la riga del registro
+documento = "ROADMAP.md"              # righe tra <!-- progresso:inizio/fine --> in "Registro progressi"

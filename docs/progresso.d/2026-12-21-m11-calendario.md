@@ -1,0 +1,1 @@
+- 21/12/2026 – M1.1: dati/calendario.json (settimanale domestiche e non domestiche, recuperi 2026 riletti dal PDF) e motore src/rifiuti/calendario.py con 17 test; il test sulle feste ha trovato la copertura 2026 sbagliata (dal 01/01 invece che dal 05/01).

@@ -1,0 +1,4 @@
+# Ambiente di sviluppo (non va nel pacchetto della lambda)
+pytest==8.3.4          # test del motore e dei gestori
+pypdf==5.1.0           # solo per strumenti/estrai_ecodizionario.py
+ask-sdk-core==1.19.0   # gestori della skill (anche in skill/lambda/requirements.txt)

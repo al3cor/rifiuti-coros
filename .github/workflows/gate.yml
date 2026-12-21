@@ -1,0 +1,13 @@
+# Esegue il cancello del metodo Craft su ogni push e pull request.
+name: gate
+on: [push, pull_request]
+jobs:
+  gate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: python -m venv .venv && .venv/bin/pip install -r requirements-dev.txt   # ambiente come in locale
+      - run: bash scripts/gate.sh

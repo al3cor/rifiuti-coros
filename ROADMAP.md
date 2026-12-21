@@ -1,0 +1,29 @@
+# Roadmap – Rifiuti Coros (skill Alexa non ufficiale)
+
+> **Ultima revisione:** 21/12/2026 · **Ultimo aggiornamento:** 21/12/2026 · **Cambio:** maggiore · **Riferimento:** docs/riferimento.md
+
+**Stadio:** M0 → M1 (motore e dati).
+
+## Numeri
+
+| | Valore | Tipo |
+|---|---|---|
+| Copertura | da misurare | `bash scripts/gate.sh` |
+| Solidità | da misurare | |
+| Requisiti | 17 | misurato 21/12/2026 |
+| Ore di Claude per M3 | ~8 h (6–12 h) | stimato 21/12/2026 |
+| Ore dell'utente per M4 | ~1–2 h + attesa della revisione Amazon | stimato 21/12/2026 |
+
+I numeri si cambiano solo dopo averli misurati di nuovo, con tipo e data.
+
+## Dettagli
+Milestone e task: `docs/roadmap.md` · lacune: `docs/lacune.md` · copertura: `docs/copertura.md`.
+
+## Registro progressi
+Nuove righe: un file per cambio in `docs/progresso.d/` (`AAAA-MM-GG-<slug>.md`, una riga), unite qui da
+`python3 scripts/unisci.py`. Non scrivere a mano tra i segnaposto.
+
+<!-- progresso:inizio -->
+- 21/12/2026 – M0.1: impianto Craft (riferimento, 17 requisiti, 6 lacune, cancello).
+- 21/12/2026 – M1.1: dati/calendario.json (settimanale domestiche e non domestiche, recuperi 2026 riletti dal PDF) e motore src/rifiuti/calendario.py con 17 test; il test sulle feste ha trovato la copertura 2026 sbagliata (dal 01/01 invece che dal 05/01).
+<!-- progresso:fine -->

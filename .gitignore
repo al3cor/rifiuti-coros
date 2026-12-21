@@ -1,0 +1,9 @@
+# file locali (taccuino, diario, ambienti Python, generati)
+plan/
+log/
+.venv/
+__pycache__/
+*.pyc
+build/
+dist/
+skill/lambda/dati/

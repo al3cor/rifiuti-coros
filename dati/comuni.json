@@ -1,0 +1,519 @@
+{
+ "_nota": "Dati NON UFFICIALI dei comuni del Coros: fonti in FONTI.md. Orari ecocentri dal calendario 12/2020 (lacuna 5). R006 R007 R013",
+ "versione": "2026.12.21",
+ "contatti": {
+  "numero_verde": "800 134 089",
+  "orari": "dal lunedì al sabato, dalle 8:30 alle 12:30",
+  "prenotazioni": {
+   "ingombranti": "il martedì, a domicilio, prenotando al numero verde (o portandoli all'ecocentro)",
+   "sfalci": "il sabato, a domicilio, prenotando al numero verde",
+   "panni": "servizio a domicilio per chi si iscrive chiamando il numero verde"
+  },
+  "portale": "www.dovelobutto.info/coros"
+ },
+ "comuni": {
+  "cargeghe": {
+   "nome": "Cargeghe",
+   "ecocentro": {
+    "indirizzo": "località Prammadas",
+    "verificato": "2020-12",
+    "orari": [
+     {
+      "orari": {
+       "1": "chiuso",
+       "2": "chiuso",
+       "3": "14:00-17:00",
+       "4": "chiuso",
+       "5": "chiuso",
+       "6": "10:30-13:30",
+       "7": "chiuso"
+      }
+     }
+    ]
+   }
+  },
+  "ittiri": {
+   "nome": "Ittiri",
+   "ecocentro": {
+    "indirizzo": "località Monte Coinzolu",
+    "verificato": "2020-12",
+    "orari": [
+     {
+      "dal": "10-01",
+      "al": "05-31",
+      "orari": {
+       "1": "13:00-17:00",
+       "2": "13:00-17:00",
+       "3": "13:00-17:00",
+       "4": "13:00-17:00",
+       "5": "13:00-17:00",
+       "6": "09:00-13:00",
+       "7": "09:00-12:00"
+      }
+     },
+     {
+      "dal": "06-01",
+      "al": "09-30",
+      "orari": {
+       "1": "14:00-18:00",
+       "2": "14:00-18:00",
+       "3": "14:00-18:00",
+       "4": "14:00-18:00",
+       "5": "14:00-18:00",
+       "6": "09:00-13:00",
+       "7": "09:00-12:00"
+      }
+     }
+    ]
+   }
+  },
+  "muros": {
+   "nome": "Muros",
+   "ecocentro": {
+    "indirizzo": "località Colovrazos",
+    "verificato": "2020-12",
+    "orari": [
+     {
+      "orari": {
+       "1": "chiuso",
+       "2": "chiuso",
+       "3": "chiuso",
+       "4": "09:00-12:00 e 14:00-17:00",
+       "5": "chiuso",
+       "6": "08:30-12:30",
+       "7": "chiuso"
+      }
+     }
+    ]
+   }
+  },
+  "olmedo": {
+   "nome": "Olmedo",
+   "ecocentro": {
+    "indirizzo": "località Calchinadas",
+    "verificato": "2020-12",
+    "orari": [
+     {
+      "orari": {
+       "1": "10:00-12:00 e 15:00-18:00",
+       "2": "chiuso",
+       "3": "10:00-12:00 e 15:00-18:00",
+       "4": "chiuso",
+       "5": "chiuso",
+       "6": "10:00-12:00 e 15:00-18:00",
+       "7": "chiuso"
+      }
+     }
+    ]
+   }
+  },
+  "ossi": {
+   "nome": "Ossi",
+   "ecocentro": {
+    "indirizzo": "via San Leonardo",
+    "verificato": "2020-12",
+    "orari": [
+     {
+      "orari": {
+       "1": "08:00-10:30 e 14:30-16:30",
+       "2": "08:00-10:30 e 14:30-16:30",
+       "3": "08:00-10:30 e 14:30-16:30",
+       "4": "chiuso",
+       "5": "08:00-10:30 e 14:00-16:30",
+       "6": "08:00-10:30 e 14:00-16:30",
+       "7": "chiuso"
+      }
+     }
+    ]
+   },
+   "ecoisole": {
+    "aggiornate": "2026-10",
+    "elenco": [
+     {
+      "n": 1,
+      "indirizzo": "Via Alghero 9",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco",
+       "organico"
+      ]
+     },
+     {
+      "n": 2,
+      "indirizzo": "Via Amsicora 107",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco",
+       "organico"
+      ]
+     },
+     {
+      "n": 3,
+      "indirizzo": "Via G. M. Angioj 114",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco",
+       "organico"
+      ]
+     },
+     {
+      "n": 4,
+      "indirizzo": "Via Belvedere 11",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 5,
+      "indirizzo": "Via Bologna 20",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 6,
+      "indirizzo": "Via Venerabile Edvige Carboni 15",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 7,
+      "indirizzo": "Piazza Pietro Casu 9",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 8,
+      "indirizzo": "Via Cile 1",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 9,
+      "indirizzo": "Via Coghinas 12",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco",
+       "organico"
+      ]
+     },
+     {
+      "n": 10,
+      "indirizzo": "Via Don Pietro Demartis 3",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco"
+      ]
+     },
+     {
+      "n": 11,
+      "indirizzo": "Via Don Pietro Demartis 11",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 12,
+      "indirizzo": "Via Giovanni Maria Dettori 30",
+      "rifiuti": [
+       "piccoli_raee",
+       "grandi_raee",
+       "abiti"
+      ]
+     },
+     {
+      "n": 13,
+      "indirizzo": "Largo Diaz 1",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 14,
+      "indirizzo": "Via Domos Noas 31",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco"
+      ]
+     },
+     {
+      "n": 15,
+      "indirizzo": "Via Flumendosa 26",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 16,
+      "indirizzo": "Via Fosse Ardeatine 2",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 17,
+      "indirizzo": "Località La Madonnina",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco",
+       "organico"
+      ]
+     },
+     {
+      "n": 18,
+      "indirizzo": "Via San Leonardo 29",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "grandi_raee"
+      ]
+     },
+     {
+      "n": 19,
+      "indirizzo": "Via Limbara 5",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli"
+      ]
+     },
+     {
+      "n": 20,
+      "indirizzo": "Via Marconi 62",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 21,
+      "indirizzo": "Via Monte Dolis 27",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco",
+       "organico"
+      ]
+     },
+     {
+      "n": 22,
+      "indirizzo": "Regione Monte Istoccu 4",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 23,
+      "indirizzo": "Via Ortobene 8",
+      "rifiuti": [
+       "plastica",
+       "vetro",
+       "organico",
+       "olio"
+      ]
+     },
+     {
+      "n": 24,
+      "indirizzo": "Via Palermo 4",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 25,
+      "indirizzo": "Via Rosselli 1a",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco"
+      ]
+     },
+     {
+      "n": 26,
+      "indirizzo": "Piazza S'Arzoledda",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 27,
+      "indirizzo": "Via M. Saba 2",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 28,
+      "indirizzo": "Via Sardegna 18",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 29,
+      "indirizzo": "Via Gavino Luigi Serra 16",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco"
+      ]
+     },
+     {
+      "n": 30,
+      "indirizzo": "SP3 158",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 31,
+      "indirizzo": "Via Tirso 5",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 32,
+      "indirizzo": "Via Tissi 2",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     },
+     {
+      "n": 33,
+      "indirizzo": "Via Tissi 26",
+      "rifiuti": [
+       "carta",
+       "plastica",
+       "vetro",
+       "metalli",
+       "secco",
+       "organico"
+      ]
+     },
+     {
+      "n": 34,
+      "indirizzo": "Via Vittorio Emanuele II 37",
+      "rifiuti": [
+       "vetro",
+       "organico"
+      ]
+     }
+    ]
+   }
+  },
+  "putifigari": {
+   "nome": "Putifigari",
+   "ecocentro": null
+  },
+  "tissi": {
+   "nome": "Tissi",
+   "ecocentro": null
+  },
+  "uri": {
+   "nome": "Uri",
+   "ecocentro": {
+    "indirizzo": "località Su Giuncalzeddu",
+    "verificato": "2020-12",
+    "orari": [
+     {
+      "dal": "10-01",
+      "al": "05-31",
+      "orari": {
+       "1": "chiuso",
+       "2": "13:00-17:00",
+       "3": "13:00-17:00",
+       "4": "13:00-17:00",
+       "5": "13:00-17:00",
+       "6": "13:00-17:00",
+       "7": "chiuso"
+      }
+     },
+     {
+      "dal": "06-01",
+      "al": "09-30",
+      "orari": {
+       "1": "chiuso",
+       "2": "14:00-18:00",
+       "3": "14:00-18:00",
+       "4": "14:00-18:00",
+       "5": "14:00-18:00",
+       "6": "14:00-18:00",
+       "7": "chiuso"
+      }
+     }
+    ]
+   }
+  },
+  "usini": {
+   "nome": "Usini",
+   "ecocentro": {
+    "indirizzo": "località S'Iscalone",
+    "verificato": "2020-12",
+    "orari": [
+     {
+      "orari": {
+       "1": "14:00-17:00",
+       "2": "09:00-12:00",
+       "3": "chiuso",
+       "4": "chiuso",
+       "5": "08:00-13:00",
+       "6": "09:00-13:00",
+       "7": "chiuso"
+      }
+     }
+    ]
+   }
+  }
+ }
+}
