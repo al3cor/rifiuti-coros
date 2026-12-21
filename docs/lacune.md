@@ -29,7 +29,7 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 - **Fatto quando:** skill creata in sviluppo e provata su un Echo di casa.
 
 ## L3 – Repository GitHub
-- **Manca:** repository `al3cor/rifiuti-coros` privato + deploy key con scrittura (comando pronto nel diario).
+- **Manca:** l'operatore crea il repository privato `al3cor/rifiuti-coros` e aggiunge la chiave pubblica `~/.ssh/github_rifiuti_coros.pub` del server come deploy key con scrittura. Remote `origin` già impostato su `git@github-rifiuti-coros:al3cor/rifiuti-coros.git`.
 - **Fatto quando:** primo push riuscito.
 
 ## L4 – Calendario 2020 ancora valido
