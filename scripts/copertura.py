@@ -12,8 +12,8 @@ import sys                     # codice di uscita
 from pathlib import Path       # percorsi indipendenti dal sistema operativo
 
 # Soglie minime: si ALZANO quando i numeri crescono, mai si abbassano.
-FLOOR_COPERTURA = 0.0          # M0 21/12/2026: si alza a ogni misura
-FLOOR_SOLIDITA = 0.0           # M0 21/12/2026: si alza a ogni misura
+FLOOR_COPERTURA = 85.0         # 21/12/2026 dopo M2.2 (misurato 88,2%): si alza, mai si abbassa
+FLOOR_SOLIDITA = 50.0          # 21/12/2026 dopo M2.2 (misurato 52,9%): si alza, mai si abbassa
 
 RADICE = Path(__file__).resolve().parent.parent      # cartella del progetto
 REQUISITI = RADICE / "docs" / "requisiti.md"          # elenco dei requisiti
