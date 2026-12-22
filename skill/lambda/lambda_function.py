@@ -257,7 +257,8 @@ def imposta_comune(hi):
         domanda = "Non ho capito il comune." if detto else "In quale comune abiti?"
         return rispondi(hi, f"{domanda} Conosco {nomi}.", continua=True)
     salva_comune(hi, trovato)
-    return rispondi(hi, f"Va bene, ricordo che abiti a {d.comuni.nome(trovato)}.")
+    # Chi dice il comune di solito sta per fare una domanda: la conversazione resta aperta.
+    return rispondi(hi, f"Va bene, ricordo che abiti a {d.comuni.nome(trovato)}. Cosa vuoi sapere?", continua=True)
 
 
 @sb.request_handler(can_handle_func=is_intent_name("ContattiIntent"))

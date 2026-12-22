@@ -107,6 +107,12 @@ def test_dati_remoti_non_validi_usano_la_copia_locale(monkeypatch):
     assert d.calendario.rifiuti
 
 
+def test_dopo_il_comune_la_conversazione_resta_aperta(memoria):
+    # Bug del 22/12/2026 (simulatore): la sessione si chiudeva e la domanda dopo andava ad Alexa, non alla skill.
+    r = chiama(richiesta(intento="ImpostaComuneIntent", slots={"comune": "Ossi"}))
+    assert "Ossi. Cosa vuoi sapere?" in parlato(r) and r["response"]["shouldEndSession"] is False
+
+
 def test_raccoglitori_senza_comune_lo_chiede(memoria):
     r = chiama(richiesta(intento="DoveLoButtoIntent", slots={"oggetto": "i farmaci"}))
     assert "dimmi il tuo comune" in parlato(r) and r["response"]["shouldEndSession"] is False

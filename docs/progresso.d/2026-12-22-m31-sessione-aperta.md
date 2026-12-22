@@ -1,0 +1,1 @@
+- 22/12/2026 – M3.1: nel simulatore avvio e "abito a Ossi" rispondono; dopo il comune la conversazione ora resta aperta (prima si chiudeva e la domanda dopo andava ad Alexa). Correzione da pubblicare.
