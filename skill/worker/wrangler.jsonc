@@ -6,6 +6,6 @@
   "compatibility_date": "2026-12-01",
   "compatibility_flags": ["python_workers"],
   "workers_dev": true,
-  "vars": { "SKILL_ID": "amzn1.ask.skill.DA_COMPLETARE" },
+  "vars": { "SKILL_ID": "amzn1.ask.skill.9aaa40f6-012a-4027-a128-9b2dee4956a2" },
   "kv_namespaces": [{ "binding": "COMUNI", "id": "DA_COMPLETARE" }]
 }
