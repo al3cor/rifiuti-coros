@@ -1,7 +1,14 @@
 {
- "_nota": "Correzioni a mano all'estrazione dell'ecodizionario. 'sinonimi': parola detta a voce -> nome esatto di una voce esistente (ne prende la categoria: nessuna categoria inventata). 'aggiungi': nome -> categoria, solo con fonte scritta accanto. 'togli': nomi da eliminare. R005",
+ "_nota": "Correzioni a mano all'estrazione dell'ecodizionario. 'sinonimi': parola detta a voce -> nome esatto di una voce esistente (ne prende la categoria: nessuna categoria inventata). 'aggiungi': nome -> categoria, solo con fonte scritta accanto. 'togli': nomi da eliminare. 'equivalenze': parole dette insieme, in qualsiasi ordine -> parole con cui cercare al loro posto. R005",
  "aggiungi": {},
  "togli": [],
+ "equivalenze": {
+  "olio motore": "olio auto",
+  "olio macchina": "olio auto",
+  "batteria macchina": "batterie auto",
+  "latte scaduto": "alimenti scaduti",
+  "yogurt scaduto": "alimenti scaduti"
+ },
  "sinonimi": {
   "Vestiti": "Vestiario (indumenti, stracci, stoffe, scarpe)",
   "Indumenti": "Vestiario (indumenti, stracci, stoffe, scarpe)",

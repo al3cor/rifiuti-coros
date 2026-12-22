@@ -54,6 +54,20 @@ def test_voci_con_categorie_diverse_tutte_restituite(eco):
     assert {"carta", "organico"} <= categorie
 
 
+@pytest.mark.parametrize("domanda,categorie", [
+    ("le medicine scadute", {"farmaci"}),       # non "Alimenti (scaduti)": era organico
+    ("vestiti usati", {"abiti"}),               # non "Olio usato"
+    ("il vecchio televisore rotto", {"ingombranti"}),
+    ("l'olio del motore", {"ecocentro"}),       # non l'olio da cucina
+    ("l'olio usato", {"olio", "ecocentro"}),    # ambiguo davvero: si leggono entrambe
+    ("il latte scaduto", {"organico"}),
+    ("scaduto", set()),
+])
+def test_lo_stato_non_sceglie_la_voce(eco, domanda, categorie):
+    # Invariante (R005, L9): un aggettivo di stato da solo non basta a trovare una voce.
+    assert {v.categoria for v in eco.cerca(domanda)} == categorie
+
+
 def test_correzioni_prevalgono():
     eco = Ecodizionario({"Pila": "pile"}, {"aggiungi": {"Pila": "ecocentro"}, "togli": []})
     assert eco.cerca("pila")[0].categoria == "ecocentro"

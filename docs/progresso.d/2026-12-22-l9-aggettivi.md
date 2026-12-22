@@ -1,0 +1,1 @@
+- 22/12/2026 – L9: nella ricerca gli aggettivi di stato (scaduto, usato, rotto...) danno punti ma non trovano voci da soli: "medicine scadute" risponde farmaci e non organico; aggiunte le "equivalenze" (olio motore, batteria della macchina, latte e yogurt scaduti); 7 casi di test nuovi, ricerche col nome delle 386 voci invariate. Aperta L11 (voce scelta con metà delle parole).

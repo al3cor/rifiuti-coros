@@ -5,7 +5,8 @@ l'ultima vocale: "spazzolini" e "spazzolino" diventano "spazzolin"); dalla doman
 anche le parole della domanda stessa ("dove butto", "come si smaltisce"). Ogni radice chiesta
 vale 2 punti se la voce ha la stessa radice, 1 se una radice della voce comincia con essa
 (solo da 5 lettere: "bottigl" trova "bottiglie"). Una voce risponde se contiene almeno metà
-delle radici chieste. Vincono il punteggio più alto, poi più radici nel nome principale (prima
+delle radici chieste che nominano l'oggetto: gli aggettivi di stato ("scaduto", "usato", "rotto")
+danno punti ma da soli non scelgono una voce ("medicine scadute" non è "alimenti scaduti"). Vincono il punteggio più alto, poi più radici nel nome principale (prima
 della parentesi), poi le voci più corte. Si restituiscono solo le voci a pari punteggio con la
 migliore: se hanno categorie diverse (cartone della pizza pulito o unto), chi risponde le legge.
 """
@@ -28,12 +29,22 @@ PAROLE_DOMANDA = frozenset(
     "metto mettere va vanno devo deve posso puo si smaltire smaltisco smaltisce conferire conferisco "
     "differenzia differenziare differenzio raccolta rifiuto rifiuti".split()
 )
+# Stato dell'oggetto, non l'oggetto: precisa la scelta fra voci già trovate, non ne trova di nuove.
+PAROLE_STATO = frozenset(
+    p + v
+    for p in ("scadut usat rott vecchi nuov vuot sporc sporch pulit unt bagnat consumat deteriorat "
+              "bruciat scaric scarich esaust avariat").split()
+    for v in ("", "o", "a", "i", "e")
+)
 
 
 def radice(parola: str) -> str:
     if len(parola) > 3 and parola[-1] in "aeiou":
         return parola[:-1]
     return parola
+
+
+RADICI_STATO = frozenset(radice(p) for p in PAROLE_STATO)
 
 
 def radici(testo: object) -> list[str]:
@@ -53,10 +64,13 @@ class Voce:
 class Ecodizionario:
     def __init__(self, voci: dict[str, str], correzioni: dict | None = None):
         voci = dict(voci)
+        self._equivalenze: list[tuple[set[str], list[str]]] = []
         if correzioni:
             for nome in correzioni.get("togli", []):
                 voci.pop(nome, None)
             voci.update(correzioni.get("aggiungi", {}))
+            self._equivalenze = [(set(radici(detto)), radici(al_posto))
+                                 for detto, al_posto in correzioni.get("equivalenze", {}).items()]
             for detto, voce in correzioni.get("sinonimi", {}).items():
                 if voce in voci:  # un sinonimo di una voce inesistente viene ignorato (lo segnala il test)
                     voci[detto] = voci[voce]
@@ -85,14 +99,18 @@ class Ecodizionario:
     def cerca(self, domanda: object) -> list[Voce]:
         """Voci più adatte alla domanda (al massimo MAX_RISULTATI), la migliore per prima."""
         chieste = radici_domanda(domanda)
-        if not chieste:
+        for detto, al_posto in self._equivalenze:
+            if detto and detto <= set(chieste):
+                chieste = al_posto + [r for r in chieste if r not in detto and r not in al_posto]
+        oggetto = [r for r in chieste if r not in RADICI_STATO]
+        if not oggetto:
             return []
-        minimo = (len(chieste) + 1) // 2
+        minimo = (len(oggetto) + 1) // 2
         trovate = []
         for voce, principali, tutte in self._indice:
-            punti = [self._punti(r, tutte) for r in chieste]
-            if sum(1 for x in punti if x) < minimo:
+            if sum(1 for r in oggetto if self._punti(r, tutte)) < minimo:
                 continue
+            punti = [self._punti(r, tutte) for r in chieste]
             nel_principale = sum(self._punti(r, principali) for r in chieste)
             trovate.append((-sum(punti), -nel_principale, len(tutte), voce.nome.lower(), voce))
         if not trovate:

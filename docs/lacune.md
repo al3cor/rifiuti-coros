@@ -14,7 +14,8 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 | ~~L3~~ | Repository GitHub privato e chiave dedicata per il push dal server | R011 | U | no | 5 min |
 | L4 | Il calendario settimanale pubblicato è del 12/2020: confermare che valga ancora (ecoisole dal 10/2026) | R001 | U | no | 5 min |
 | L5 | Orari degli ecocentri presi dal PDF del 2020: possono essere cambiati | R006 | C+U | no | 30 min |
-| L9 | "Dove butto le medicine scadute" risponde organico (trova "Alimenti scaduti") | R005 | C | no | 1 h |
+| ~~L9~~ | "Dove butto le medicine scadute" risponde organico (trova "Alimenti scaduti") | R005 | C | no | 1 h |
+| L11 | "Dove butto la macchina del caffè" risponde con le capsule (secco) | R005 | C | no | 1 h |
 | L6 | Ecoisole pubblicate solo per Ossi | R013 | C | no | 1 h |
 | ~~L7~~ | Dove sono i raccoglitori di farmaci, pile e olio vegetale in ogni comune | R013 | C | no | 2 h |
 | L10 | Nel Worker DATI_URL non funziona (urllib non ha rete in Pyodide): i dati cambiano solo ripubblicando | R011 | C | no | 1 h |
@@ -46,10 +47,16 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 - **Putifigari:** l'Ecoguida nomina un ecocentro tra i punti per le pile, ma non ne dà indirizzo né orari.
 - **Fatto quando:** ogni ecocentro ha una data di verifica in `dati/comuni.json`.
 
-## L9 – Ricerca ingannata dagli aggettivi
+## L9 – Ricerca ingannata dagli aggettivi – CHIUSA
 - **Manca:** "le medicine scadute" trova solo "Alimenti (deteriorati, scaduti, resti)" e risponde organico; "olio motore" mette per prima la voce dell'olio da cucina. "Medicine" da solo funziona.
 - **Perché conta:** è una risposta sbagliata data con sicurezza, su un rifiuto da non mettere nell'organico.
-- **Fatto quando:** aggettivi come scaduto, usato, vecchio, rotto non bastano da soli a scegliere una voce, con un test per "medicine scadute".
+- **Fatto quando:** aggettivi come scaduto, usato, vecchio, rotto non bastano da soli a scegliere una voce, con un test per "medicine scadute". *Chiusa 22/12/2026: gli aggettivi di stato non trovano voci da soli; "equivalenze" per olio motore, batteria della macchina, latte e yogurt scaduti; test_ecodizionario.*
+
+## L11 – Voce scelta con metà delle parole
+- **Manca:** basta metà delle parole dell'oggetto per scegliere una voce: "macchina del caffè" trova "Capsule del caffè" e "Confezione sottovuoto caffè".
+- **Collegato:** alcuni oggetti comuni non sono trovati (per esempio "frigorifero" e "carne scaduta"): la skill rimanda al numero verde.
+- **Perché conta:** è una risposta sbagliata data con sicurezza.
+- **Fatto quando:** "macchina del caffè" non risponde con le capsule, con un test, e le voci cercate col loro nome danno lo stesso risultato di prima.
 
 ## L6 – Ecoisole degli altri comuni
 - **Manca:** cercare i PDF delle ecoisole degli altri 8 comuni sul portale.
