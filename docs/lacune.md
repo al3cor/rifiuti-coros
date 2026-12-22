@@ -1,6 +1,6 @@
 # Lacune (dalla più importante)
 
-> **Ultima revisione:** 21/12/2026 · **Ultimo aggiornamento:** 21/12/2026 · **Cambio:** minore · **Riferimento:** docs/riferimento.md
+> **Ultima revisione:** 21/12/2026 · **Ultimo aggiornamento:** 22/12/2026 · **Cambio:** minore · **Riferimento:** docs/riferimento.md
 
 Ordine: ciò che impedisce la pubblicazione, poi la correttezza dei dati, poi la comodità. Si lavora dall'alto.
 Tipo: **C** = Claude, **U** = utente, **C+U** = insieme. Ogni lacuna è un file in `docs/lacune.d/`; tabella e
@@ -11,6 +11,7 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 |---|---|---|---|---|---|
 | L1 | Permesso dell'Unione del Coros a usare calendario ed ecodizionario in una skill pubblica | R015 | C+U | sì (pubblicazione) | 15 min + attesa |
 | L2 | Account sviluppatore Amazon e nome pubblico dello sviluppatore | R015 | U | sì (prove) | 20 min |
+| L12 | Con Alexa+ l'Echo spesso risponde da solo e non passa la domanda alla skill | R015 | C+U | no | da capire |
 | ~~L3~~ | Repository GitHub privato e chiave dedicata per il push dal server | R011 | U | no | 5 min |
 | L4 | Il calendario settimanale pubblicato è del 12/2020: confermare che valga ancora (ecoisole dal 10/2026) | R001 | U | no | 5 min |
 | L5 | Orari degli ecocentri presi dal PDF del 2020: possono essere cambiati | R006 | C+U | no | 30 min |
@@ -32,6 +33,12 @@ dettagli li scrive `python3 scripts/unisci.py` (non modificarli a mano). Numeri 
 - **Manca:** account su developer.amazon.com con lo stesso account degli Echo; nome sviluppatore mostrato al pubblico (non il nome della persona, se preferisce).
 - **21/12/2026:** l'operatore aveva già un account sviluppatore (nome pubblico già impostato, non richiama l'Unione). Alexa-hosted non è più disponibile (decisione 0001: Cloudflare Workers). Restano: Worker pubblicato, endpoint nella console, prova nel simulatore e su un Echo.
 - **Fatto quando:** skill creata in sviluppo e provata su un Echo di casa.
+
+## L12 – Skill richiamata a tratti da Alexa+
+- **Manca:** su un Echo con Alexa+ "apri rifiuti coros" e "cosa ritirano domani" a volte ricevono una risposta di Alexa ("non so come aiutarti", "non ho trovato informazioni") e al Worker non arriva nulla (22/12/2026, registro dal vivo e statistiche). Dal simulatore funziona.
+- **Perché conta:** se dipende da Alexa+, chi userà la skill pubblicata avrà lo stesso problema.
+- **Ipotesi da provare:** avvio dal pulsante nell'app; nome di richiamo più comune; confronto con Alexa classica. Non accertato: un sito per sviluppatori parla di skill raggiunte in modo inaffidabile da Alexa+, ma la pagina non è stata letta per intero.
+- **Fatto quando:** si sa se la causa è Alexa+ o il nome, e 10 aperture su 10 dall'Echo arrivano al Worker, oppure il limite è scritto nelle istruzioni della skill.
 
 ## L3 – Repository GitHub – CHIUSA
 - **Manca:** l'operatore crea il repository privato `al3cor/rifiuti-coros` e aggiunge la chiave pubblica `~/.ssh/github_rifiuti_coros.pub` del server come deploy key con scrittura. Remote `origin` già impostato su `git@github-rifiuti-coros:al3cor/rifiuti-coros.git`.
