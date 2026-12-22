@@ -113,6 +113,16 @@ def test_dopo_il_comune_la_conversazione_resta_aperta(memoria):
     assert "Ossi. Cosa vuoi sapere?" in parlato(r) and r["response"]["shouldEndSession"] is False
 
 
+def test_a_skill_aperta_si_possono_fare_piu_domande(memoria):
+    # Bug del 22/12/2026 (Echo): chiusa dopo ogni risposta, la domanda seguente andava ad Alexa ("non so come aiutarti").
+    domanda = dict(intento="DoveLoButtoIntent", slots={"oggetto": "lo spazzolino"})
+    aperta, intera = chiama(richiesta(nuova=False, **domanda)), chiama(richiesta(nuova=True, **domanda))
+    assert "Cos'altro vuoi sapere?" in parlato(aperta) and aperta["response"]["shouldEndSession"] is False
+    assert "Cos'altro" not in aperta["response"]["card"]["content"]
+    assert "Cos'altro" not in parlato(intera) and intera["response"]["shouldEndSession"] is True
+    assert chiama(richiesta(intento="AMAZON.StopIntent", nuova=False))["response"]["shouldEndSession"] is True
+
+
 def test_raccoglitori_senza_comune_lo_chiede(memoria):
     r = chiama(richiesta(intento="DoveLoButtoIntent", slots={"oggetto": "i farmaci"}))
     assert "dimmi il tuo comune" in parlato(r) and r["response"]["shouldEndSession"] is False

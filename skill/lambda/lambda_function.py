@@ -143,8 +143,16 @@ def _slot(hi: HandlerInput, nome: str) -> str | None:
 
 
 # --- risposta -------------------------------------------------------------------------------
-def rispondi(hi: HandlerInput, testo: str, continua: bool = False, scheda: str | None = None):
-    """Risposta a voce; `scheda` = testo per l'app Alexa, se più completo di quello letto."""
+def rispondi(hi: HandlerInput, testo: str, continua: bool = False, scheda: str | None = None,
+             chiudi: bool = False):
+    """Risposta a voce; `scheda` = testo per l'app Alexa, se più completo di quello letto.
+
+    `continua` = il testo contiene già una domanda. Se la skill era già aperta si può fare un'altra domanda
+    senza richiamarla; con la frase intera ("chiedi a rifiuti coros...") o con `chiudi` finisce qui.
+    """
+    sessione = hi.request_envelope.session
+    if not continua and not chiudi and sessione is not None and sessione.new is False:
+        scheda, testo, continua = scheda or testo, testo + " Cos'altro vuoi sapere?", True
     rb = hi.response_builder.speak(escape(testo, quote=False)).set_card(SimpleCard(TITOLO, scheda or testo))
     if continua:
         rb.ask(escape("Cosa vuoi sapere?", quote=False))
@@ -197,7 +205,7 @@ def aiuto(hi):
 @sb.request_handler(can_handle_func=lambda hi: is_intent_name("AMAZON.CancelIntent")(hi)
                     or is_intent_name("AMAZON.StopIntent")(hi) or is_intent_name("AMAZON.NavigateHomeIntent")(hi))
 def fine(hi):
-    return rispondi(hi, "Ciao, e buona differenziata!")
+    return rispondi(hi, "Ciao, e buona differenziata!", chiudi=True)
 
 
 @sb.request_handler(can_handle_func=is_intent_name("AMAZON.FallbackIntent"))
@@ -275,7 +283,7 @@ class ErroreQualsiasi(AbstractExceptionHandler):
     def handle(self, handler_input, exception):
         log.error("errore: %s", exception, exc_info=True)
         return rispondi(handler_input, "Scusa, qualcosa non ha funzionato. Riprova tra poco, "
-                                       f"oppure chiama il numero verde, {R.NUMERO_VERDE}.")
+                                       f"oppure chiama il numero verde, {R.NUMERO_VERDE}.", chiudi=True)
 
 
 sb.add_exception_handler(ErroreQualsiasi())

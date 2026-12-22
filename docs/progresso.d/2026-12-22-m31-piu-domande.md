@@ -1,0 +1,1 @@
+- 22/12/2026 – M3.1: a skill aperta dopo ogni risposta si può fare un'altra domanda ("Cos'altro vuoi sapere?"); con la frase intera "chiedi a rifiuti coros..." si chiude come prima. Prove da Echo: avvio, "quando passa" e "dove butto" arrivano al Worker.
