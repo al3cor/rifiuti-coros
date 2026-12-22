@@ -1,5 +1,5 @@
 // Worker della skill (Cloudflare, piano gratuito: si ferma ai limiti, non addebita). Decisione 0001.
-// SKILL_ID e l'id del namespace KV si completano dopo aver creato skill e namespace (vedi AGENTS.md).
+// SKILL_ID e id del namespace KV (rifiuti-coros-comuni) non sono segreti.
 {
   "name": "rifiuti-coros",
   "main": "src/entry.py",
@@ -7,5 +7,5 @@
   "compatibility_flags": ["python_workers"],
   "workers_dev": true,
   "vars": { "SKILL_ID": "amzn1.ask.skill.9aaa40f6-012a-4027-a128-9b2dee4956a2" },
-  "kv_namespaces": [{ "binding": "COMUNI", "id": "DA_COMPLETARE" }]
+  "kv_namespaces": [{ "binding": "COMUNI", "id": "2ecc98ce771e419c9b53a3bd9e4b0f80" }]
 }

@@ -1,0 +1,1 @@
+- 22/12/2026 – M3.1 (in parte): Worker pubblicato su Cloudflare con id della skill e namespace KV; online risponde 405 a GET e 400 alle richieste senza firma, con certificato non di Amazon o scaduto. CPU 836 ms a freddo e 5-13 ms a caldo (limite gratuito 10 ms per richiesta): da ricontrollare con richieste vere. Simulatore Alexa non ancora provato.
