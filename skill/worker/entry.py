@@ -71,5 +71,10 @@ class Default(WorkerEntrypoint):
                 await kv.put(chiave_kv, json.dumps(adattatore.da_scrivere))
             except Exception as e:
                 print("KV non scritto:", e)
+        # Solo tipo di domanda ed esito: mai le parole dette né l'id di chi parla.
+        richiesta = evento["request"]
+        print("risposto:", richiesta.get("type"), (richiesta.get("intent") or {}).get("name"),
+              "motivo fine:", richiesta.get("reason"), (richiesta.get("error") or {}).get("type"),
+              "chiude:", ((risposta or {}).get("response") or {}).get("shouldEndSession"))
         return Response(json.dumps(risposta, ensure_ascii=False),
                         headers={"Content-Type": "application/json;charset=UTF-8"})
